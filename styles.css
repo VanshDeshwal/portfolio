@@ -344,3 +344,4 @@ ol.work-list li::before {
   .stats { grid-template-columns: 1fr; }
   .work-top { padding-top: 22px; }
 }
+.work-stage.stage-chart { height: auto; padding: 32px 0; }
