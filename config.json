@@ -19,7 +19,7 @@
       "status": "live",
       "technologies": ["Python", "Streamlit", "Scikit-learn", "Plotly"],
       "links": {
-        "demo": "https://playground.vanshdeshwal.dev",
+        "demo": "https://playground.deshwal.fyi",
         "github": "https://github.com/VanshDeshwal/ml-playground"
       },
       "animation": "ghost"
@@ -31,7 +31,7 @@
       "status": "live",
       "technologies": ["Python", "XGBoost", "Pandas", "Streamlit", "SQLAlchemy"],
       "links": {
-        "demo": "https://research.vanshdeshwal.dev",
+        "demo": "https://creditpredict.deshwal.fyi",
         "github": "https://github.com/VanshDeshwal/credit-risk-model"
       },
       "animation": "credit-card"
