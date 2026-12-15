@@ -141,7 +141,7 @@ The portfolio is now:
 ## 🔗 Deployment
 
 The site is ready for deployment at:
-- **Primary**: https://vanshdeshwal.dev
+- **Primary**: https://portfolio.deshwal.fyi
 - **GitHub Pages**: Configured and optimized
 - **CDN Ready**: Can be easily integrated with any CDN
 

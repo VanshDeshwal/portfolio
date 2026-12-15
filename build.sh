@@ -150,4 +150,4 @@ esac
 
 echo ""
 echo "✅ Build script completed!"
-echo "🌐 Ready for deployment at https://vanshdeshwal.dev"
+echo "🌐 Ready for deployment at https://portfolio.deshwal.fyi"
