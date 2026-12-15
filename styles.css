@@ -277,9 +277,10 @@ a { color: inherit; }
   .hero-choices > .btn:first-child { grid-column: 1 / -1; }
   .menu, .menu .btn { width: 100%; }
   .menu-pop { left: auto; right: 0; }
-  .hero-links { margin-top: 28px; }
+  .hero-links { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .hero-links a { justify-content: center; height: 40px; }
   .grid { grid-template-columns: 1fr; gap: 16px; }
-  .section { padding: 56px 0 24px; scroll-margin-top: -40px; }
+  .section { padding: 40px 0 24px; scroll-margin-top: -24px; }
   .section-projects { padding-bottom: 72px; }
   .card-feature .stage { height: 260px; }
   .card-feature .card-title { font-size: 23px; }
