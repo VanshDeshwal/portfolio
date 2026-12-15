@@ -357,9 +357,9 @@ ol.work-list li::before {
 .card-link .card-title a:focus-visible { outline: none; }
 
 /* Contact icons: quiet, top of page, beside the theme toggle */
-.top-bar { position: absolute; top: 20px; left: 0; right: 0; margin: 0 auto; height: 40px; display: flex; align-items: center; gap: 4px; }
+.top-bar { position: absolute; top: 20px; left: 0; right: 0; margin: 0 auto; height: 40px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
 .top-link { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--muted); transition: color .18s ease, background .18s ease; }
-.top-link:first-child { margin-left: -9px; }
+.top-link:last-child { margin-right: -9px; }
 .top-link:hover { color: var(--ink); background: var(--stage); }
 .top-link svg { width: 18px; height: 18px; }
 @media (max-width: 640px) { .top-bar { top: 14px; } }
