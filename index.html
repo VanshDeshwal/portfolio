@@ -3,13 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vansh Deshwal</title>
-  <meta name="description" content="Vansh Deshwal. Security and machine learning: research on how ML detectors hold up in deployment, and systems that run every day.">
+  <title>Vansh Deshwal · Security and machine learning</title>
+  <meta name="description" content="Security and machine learning. I research how ML detectors hold up in deployment, and I build systems that run every day.">
+  <meta name="author" content="Vansh Deshwal">
+  <link rel="canonical" href="https://portfolio.deshwal.fyi/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portfolio.deshwal.fyi/">
+  <meta property="og:title" content="Vansh Deshwal">
+  <meta property="og:description" content="Security and machine learning. I research how ML detectors hold up in deployment, and I build systems that run every day.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Vansh Deshwal">
+  <meta name="twitter:description" content="Security and machine learning. I research how ML detectors hold up in deployment, and I build systems that run every day.">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="animations.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/animations.css">
   <script>
     (function () {
       var t = localStorage.getItem('vd-theme');
@@ -26,39 +37,66 @@
   <!-- 1. Hero -->
   <header class="hero">
     <div class="wrap hero-inner">
-      <h1 class="hero-name">Vansh Deshwal</h1>
-      <p class="hero-line">Security and machine learning. I research how ML detectors hold up in deployment, and build systems that run every day.</p>
-      <p class="hero-role">Management Trainee, InfoSec · Aditya Birla Capital Digital</p>
+      <div class="hero-copy">
+        <h1 class="hero-name">Vansh Deshwal</h1>
+        <p class="hero-line">Security and machine learning. I research how ML detectors hold up in deployment, and build systems that run every day.</p>
+        <p class="hero-role">Management Trainee, InfoSec · Aditya Birla Capital Digital</p>
 
-      <div class="hero-choices">
-        <a class="btn btn-ink" href="#research">Research</a>
-        <a class="btn btn-line" href="#projects">Projects</a>
-        <div class="menu">
-          <button class="btn btn-line menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="resume-menu">
-            Resume
-            <svg class="caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
-          </button>
-          <div class="menu-pop" id="resume-menu" role="menu" hidden>
-            <a role="menuitem" href="#">Academic CV <span class="pdf">PDF</span></a>
-            <a role="menuitem" href="#">Industry résumé <span class="pdf">PDF</span></a>
+        <div class="hero-choices">
+          <a class="btn btn-ink" href="#research">Research</a>
+          <a class="btn btn-line" href="#projects">Projects</a>
+          <div class="menu">
+            <button class="btn btn-line menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="resume-menu">
+              Resume
+              <svg class="caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
+            </button>
+            <div class="menu-pop" id="resume-menu" role="menu" hidden>
+              <a role="menuitem" href="/cv/academic.pdf">Academic CV <span class="pdf">PDF</span></a>
+              <a role="menuitem" href="/cv/industry.pdf">Industry résumé <span class="pdf">PDF</span></a>
+            </div>
           </div>
         </div>
+
+        <nav class="hero-links" aria-label="Contact">
+          <a href="mailto:vanshdeshwal66@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>
+            Email
+          </a>
+          <a href="https://github.com/VanshDeshwal" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.1v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/vansh-deshwal" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5v11.5z"/></svg>
+            LinkedIn
+          </a>
+        </nav>
       </div>
 
-      <nav class="hero-links" aria-label="Contact">
-        <a href="mailto:vanshdeshwal66@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>
-          Email
-        </a>
-        <a href="https://github.com/VanshDeshwal" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.1v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
-          GitHub
-        </a>
-        <a href="https://linkedin.com/in/vansh-deshwal" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5v11.5z"/></svg>
-          LinkedIn
-        </a>
-      </nav>
+      <!-- Quiet visual: network flows pass a detector; one is caught. -->
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="hv-lanes" viewBox="0 0 440 400">
+          <path d="M0 70 C150 70 200 160 300 160 S400 90 440 90"/>
+          <path d="M0 130 C150 130 200 180 300 180 S400 150 440 150"/>
+          <path d="M0 190 C150 190 200 200 300 200 S400 210 440 210"/>
+          <path d="M0 250 C150 250 200 220 300 220 S400 270 440 270"/>
+          <path d="M0 310 C150 310 200 240 300 240 S400 330 440 330"/>
+          <path class="hv-gate" d="M300 128V272"/>
+        </svg>
+        <span class="hv-shield"><svg viewBox="0 0 20 20"><path d="M10 2.5l6 2.3v4.6c0 3.9-2.6 6.6-6 8-3.4-1.4-6-4.1-6-8V4.8z"/></svg></span>
+        <i class="hv-dot l1" style="--d:-1s;--t:17s;--o:22%"></i>
+        <i class="hv-dot l1" style="--d:-9s;--t:17s;--o:74%"></i>
+        <i class="hv-dot l2" style="--d:-4s;--t:15s;--o:48%"></i>
+        <i class="hv-dot l2" style="--d:-12s;--t:15s;--o:90%"></i>
+        <i class="hv-dot l3" style="--d:-2s;--t:19s;--o:12%"></i>
+        <i class="hv-dot l3" style="--d:-11s;--t:19s;--o:58%"></i>
+        <i class="hv-dot l4" style="--d:-6s;--t:16s;--o:36%"></i>
+        <i class="hv-dot l4" style="--d:-14s;--t:16s;--o:84%"></i>
+        <i class="hv-dot l5" style="--d:-3s;--t:18s;--o:28%"></i>
+        <i class="hv-dot l5" style="--d:-10s;--t:18s;--o:66%"></i>
+        <i class="hv-dot hv-bad l2" style="--d:-1.5s;--t:12s"></i>
+        <i class="hv-dot hv-bad l4" style="--d:-7.5s;--t:12s"></i>
+      </div>
     </div>
   </header>
 
@@ -87,12 +125,12 @@
           <div class="card-body">
             <p class="card-meta">ICISSP 2027</p>
             <h3 class="card-title">Chronology, Capture Leakage and Weak Labels</h3>
-            <p class="card-authors">I. Bulut, <b>V. Deshwal</b>, E. Argones Rúa</p>
+            <p class="card-authors"><b>V. Deshwal</b>, I. Bulut, E. Argones Rúa</p>
             <p class="card-text">Why malware detectors that report 99% fall apart on future traffic, and what still works.</p>
             <div class="card-actions">
-              <a class="btn btn-ink btn-sm" href="#">Paper</a>
-              <a class="btn btn-line btn-sm" href="#">Thesis</a>
-              <a class="btn btn-line btn-sm" href="#">Read more</a>
+              <a class="btn btn-ink btn-sm" href="/work/research.html">Read more</a>
+              <a class="btn btn-line btn-sm" href="/papers/thesis.pdf">Thesis</a>
+              <span class="btn btn-soon btn-sm" title="The paper PDF will be added after publication">Paper <span class="pdf">PDF soon</span></span>
             </div>
           </div>
         </article>
@@ -126,7 +164,7 @@
             <h3 class="card-title">Systematic trading research platform</h3>
             <p class="card-text">Strategies are pre-registered and must pass a hold-out to trade.</p>
             <p class="card-stack">Python · Rust · DuckDB</p>
-            <div class="card-actions"><a class="btn btn-line btn-sm" href="#">How it works</a></div>
+            <div class="card-actions"><a class="btn btn-line btn-sm" href="/work/trading.html">How it works</a></div>
           </article>
 
           <!-- Blok -->
@@ -151,7 +189,7 @@
             <h3 class="card-title">Blok</h3>
             <p class="card-text">One phone-and-tablet app that watches all my systems.</p>
             <p class="card-stack">Kotlin · Compose Multiplatform</p>
-            <div class="card-actions"><a class="btn btn-line btn-sm" href="#">How it works</a></div>
+            <div class="card-actions"><a class="btn btn-line btn-sm" href="/work/blok.html">How it works</a></div>
           </article>
 
           <!-- Home lab -->
@@ -164,16 +202,22 @@
                   <div class="l-unit"><i class="l-led d2"></i><i class="l-led d4"></i><b></b></div>
                   <div class="l-unit"><i class="l-led d4"></i><i class="l-led"></i><b></b></div>
                 </div>
-                <svg class="l-pulse" viewBox="0 0 120 48">
-                  <path class="l-base" d="M0 28H120"/>
-                  <path class="l-beat" pathLength="100" d="M0 28H34L40 28L45 14L51 40L56 6L62 34L66 28H120"/>
-                </svg>
+                <div class="l-side">
+                  <svg class="l-pulse" viewBox="0 0 120 48">
+                    <path class="l-base" d="M0 28H120"/>
+                    <path class="l-beat" pathLength="100" d="M0 28H34L40 28L45 14L51 40L56 6L62 34L66 28H120"/>
+                  </svg>
+                  <div class="l-wall">
+                    <span class="l-lock"><svg viewBox="0 0 20 20"><path class="l-shackle" d="M6.5 9V6.8a3.5 3.5 0 0 1 7 0V9"/><rect x="4.5" y="8.6" width="11" height="8.4" rx="2.2"/></svg></span>
+                    <span class="l-watch"><svg viewBox="0 0 20 20"><path d="M5.5 10.4l3 3 6-6.6"/></svg></span>
+                  </div>
+                </div>
               </div>
             </div>
             <h3 class="card-title">Home lab</h3>
             <p class="card-text">A home server with alerting, a watchdog and no open ports.</p>
             <p class="card-stack">Proxmox · Grafana · Cloudflare</p>
-            <div class="card-actions"><a class="btn btn-line btn-sm" href="#">How it works</a></div>
+            <div class="card-actions"><a class="btn btn-line btn-sm" href="/work/homelab.html">How it works</a></div>
           </article>
 
           <!-- Job tracker -->
@@ -204,7 +248,7 @@
             <h3 class="card-title">Job tracker</h3>
             <p class="card-text">Checks career pages every two hours; matches ping my phone.</p>
             <p class="card-stack">Python · FastAPI · Docker</p>
-            <div class="card-actions"><a class="btn btn-line btn-sm" href="#">How it works</a></div>
+            <div class="card-actions"><a class="btn btn-line btn-sm" href="/work/jobtracker.html">How it works</a></div>
           </article>
 
           <!-- Marketplace -->
@@ -226,33 +270,37 @@
             </div>
           </article>
 
-          <!-- Credit Risk (original animation) -->
+          <!-- Credit Risk: a card is scanned and the model settles on a risk level -->
           <article class="card">
             <div class="stage">
-              <div class="a-credit" aria-hidden="true">
-                <div class="card-container">
-                  <div class="flip-card_1">
-                    <div class="flip-card-front">
-                      <svg version="1.1" class="chip" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="30px" height="30px" viewBox="0 0 50 50" xml:space="preserve">
-                        <image width="50" height="50" x="0" y="0" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAB6VBMVEUAAACNcTiVeUKVeUOYfEaafEeUeUSYfEWZfEaykleyklaXe0SWekSZZjOYfEWYe0WXfUWXe0WcgEicfkiXe0SVekSXekSWekKYe0a9nF67m12ZfUWUeEaXfESVekOdgEmVeUWWekSniU+VeUKVeUOrjFKYfEWliE6WeESZe0GSe0WYfES7ml2Xe0WXeESUeEOWfEWcf0eWfESXe0SXfEWYekSVeUKXfEWxklawkVaZfEWWekOUekOWekSYfESZe0eXekWYfEWZe0WZe0eVeUSWeETAnmDCoWLJpmbxy4P1zoXwyoLIpWbjvXjivnjgu3bfu3beunWvkFWxkle/nmDivXiWekTnwXvkwHrCoWOuj1SXe0TEo2TDo2PlwHratnKZfEbQrWvPrWuafUfbt3PJp2agg0v0zYX0zYSfgkvKp2frxX7mwHrlv3rsxn/yzIPgvHfduXWXe0XuyIDzzISsjVO1lVm0lFitjVPzzIPqxX7duna0lVncuHTLqGjvyIHeuXXxyYGZfUayk1iyk1e2lln1zYTEomO2llrbtnOafkjFpGSbfkfZtXLhvHfkv3nqxH3mwXujhU3KqWizlFilh06khk2fgkqsjlPHpWXJp2erjVOhg0yWe0SliE+XekShhEvAn2D///+gx8TWAAAARnRSTlMACVCTtsRl7Pv7+vxkBab7pZv5+ZlL/UnU/f3SJCVe+Fx39naA9/75XSMh0/3SSkia+pil/KRj7Pr662JPkrbP7OLQ0JFOijI1MwAAAAFiS0dEorDd34wAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfnAg0IDx2lsiuJAAACLElEQVRIx2NgGAXkAUYmZhZWPICFmYkRVQcbOwenmzse4MbFzc6DpIGXj8PD04sA8PbhF+CFaxEU8iWkAQT8hEVgOkTF/InR4eUVICYO1SIhCRMLDAoKDvFDVhUaEhwUFAjjSUlDdMiEhcOEItzdI6OiYxA6YqODIt3dI2DcuDBZsBY5eVTr4xMSYcyk5BRUOXkFsBZFJTQnp6alQxgZmVloUkrKYC0qqmji2WE5EEZuWB6alKoKdi35YQUQRkFYPpFaCouKIYzi6EDitJSUlsGY5RWVRGjJLyxNy4ZxqtIqqvOxaVELQwZFZdkIJVU1RSiSalAt6rUwUBdWG1CP6pT6gNqwOrgCdQyHNYR5YQFhDXj8MiK1IAeyN6aORiyBjByVTc0FqBoKWpqwRCVSgilOaY2OaUPw29qjOzqLvTAchpos47u6EZyYnngUSRwpuTe6D+6qaFQdOPNLRzOM1dzhRZyW+CZouHk3dWLXglFcFIflQhj9YWjJGlZcaKAVSvjyPrRQ0oQVKDAQHlYFYUwIm4gqExGmBSkutaVQJeomwViTJqPK6OhCy2Q9sQBk8cY0DxjTJw0lAQWK6cOKfgNhpKK7ZMpUeF3jPa28BCET amiEqJKM+X1gxvWXpoUjVIVPnwErw71nmpgiqiQGBjNzbgs3j1nus+fMndc+Cwm0T52/oNR9lsdCS24ra7Tq1cbWjpXV3sHRCb1idXZ0sGdltXNxRateRwHRAACYHutzk/2I5QAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyMy0wMi0xM1QwODoxNToyOSswMDowMEUnN7UAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjMtMDItMTNUMDg6MTU6MjkrMDA6MDA0eo8JAAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDIzLTAyLTEzVDA4OjE1OjI5KzAwOjAwY2+u1gAAAABJRU5ErkJggg=="></image>
-                      </svg>
-                      <p class="valid_thru">VALID THRU</p>
-                      <p class="number">9759 2484 5269</p>
-                      <p class="date_8264">1 2 / 2 4</p>
-                      <p class="name">BRUCE WAYNE</p>
-                    </div>
-                  </div>
-                  <div class="flip-card_2">
-                    <div class="flip-card-front">
-                      <p class="heading_8264">RISK MODEL</p>
-                      <svg class="logo" viewBox="0 0 48 48" width="36" height="36"><path fill="#ff9800" d="M32 10A14 14 0 1 0 32 38A14 14 0 1 0 32 10Z"/><path fill="#d50000" d="M16 10A14 14 0 1 0 16 38A14 14 0 1 0 16 10Z"/><path fill="#ff3d00" d="M18,24c0,4.755,2.376,8.95,6,11.48c3.624-2.53,6-6.725,6-11.48s-2.376-8.950-6-11.48C20.376,15.050,18,19.245,18,24z"/></svg>
-                      <svg version="1.1" class="contactless" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="20px" height="20px" viewBox="0 0 50 50" xml:space="preserve">
-                        <image width="50" height="50" x="0" y="0" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAQAAAC0NkA6AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfnAg0IEzgIwaKTAAADDklEQVRYw+1XS0iUURQ+f5qPyjQflGRFEEFK76koKGxRbWyVVLSOgsCgwjZBJJYuKogSIoOonUK4q3U0WVBWFPZYiIE6kuArG3VGzK/FfPeMM/MLt99/NuHdfPd888/57jn3nvsQWWj/VcMlvMMd5KRTogqx9iCdIjUUmcGR9ImUYowyP3xNGQJoRLVaZ2DaZf8kyjEJALhI28ELioyiwC+Rc3QZwRYyO/DH51hQgWm6DMIh10KmD4u9O16K49itVoPOAmcGAWWOepXIRScAoJZ2Frro8oN+EyTT6lWkkg6msZfMSR35QTJmjU0g15tIGSJ08ZZMJkJkHpNZgSkyXosS13TkJpZ62mPIJvOSzC1bp8vRhhCakEk7G9/o4gmZdbpsTcKu0m63FbnBP9Qrc15zbkbemfgNDtEOI8NO5L5O9VYyRYgmJayZ9nPaxZrSjW4+F6Uw9yQqIiIZwhp2huQTf6OIvCZyGM6gDJBZbyXifJXr7FZjGXsdxADxI7HUJFB6iWvsIhFpkoiIiGTJfjJfiCuJg2ZEspq9EHGVpYgzKqwJqSAOEwuJQ/pxPvE3cYltJCLdxBLiSKKIE5HxJKcTRNeadxfhDiuYw44zVs1dxKwRk/uCxIiQkxKBsSctRVAge9g1E15EHE6yRUaJecRxcWlukdRIbGFOSZCMWQA/iWauIP3slREHXPyliqBcrrD71Amzz+rD1Mt2Yr8TZc/UR4/YtFnbijnHi3UrN9vKQ9rPaJf867ZiaqDB+rzeKYmd3pNa6fuI75MiC0uXXSR5aEMf7s7a6r/PudVXkjFb/SsrCRfROk0Fx6+H1i9kkTGn/E1vEmt1m089fh+RKdQ5O+xNJPUicUIjO0Dm7HwvErEr0YxeibL1StSh37STafE4I7zcBdRq1DiOkdmlTJVnkQTBTS7X1FYyvfO4piaInKbDCDaT2anLudYXCRFsQBgAcIF2/Okwgvz5+Z4tsw118dzruvIvjhTB+HOuWy8UvovEH6beitBKxDyxm9MmISKCWrzB7bSlaqGlsf0FC0gMjzTg6GgAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjMtMDItMTNUMDg6MTk6NTYrMDA6MDCjlq7LAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDIzLTAyLTEzVDA4OjE5OjU2KzAwOjAw0ssWdwAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyMy0wMi0xM1QwODoxOTo1Nisw MDowMIXeN6gAAAAASUVORK5CYII="></image>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <svg class="a-risk" viewBox="0 0 240 130" aria-hidden="true" data-scene="risk">
+                <defs>
+                  <clipPath id="riskCardClip"><rect x="16" y="30" width="106" height="68" rx="9"/></clipPath>
+                  <linearGradient id="riskBeam" x1="0" x2="1">
+                    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                    <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+                    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g class="r-card">
+                  <rect class="r-card-body" x="16" y="30" width="106" height="68" rx="9"/>
+                  <rect class="r-chip" x="28" y="46" width="17" height="13" rx="3"/>
+                  <path class="r-chip-lines" d="M28 52.5h17M34 46v13M39 46v13"/>
+                  <path class="r-wave" d="M104 46a5 5 0 0 1 0 8M108 43a9 9 0 0 1 0 14"/>
+                  <g class="r-digits"><rect x="28" y="68" width="16" height="4" rx="2"/><rect x="49" y="68" width="16" height="4" rx="2"/><rect x="70" y="68" width="16" height="4" rx="2"/><rect x="91" y="68" width="16" height="4" rx="2"/></g>
+                  <rect class="r-holder" x="28" y="81" width="34" height="4" rx="2"/>
+                  <g clip-path="url(#riskCardClip)"><rect class="r-beam" x="-20" y="30" width="26" height="68" fill="url(#riskBeam)"/></g>
+                </g>
+                <g class="r-gauge" transform="translate(180 82)">
+                  <path class="r-seg" data-i="0" d="M-37.97 -1.46A38 38 0 0 1 -27.88 -25.82"/>
+                  <path class="r-seg" data-i="1" d="M-25.82 -27.88A38 38 0 0 1 -1.46 -37.97"/>
+                  <path class="r-seg" data-i="2" d="M1.46 -37.97A38 38 0 0 1 25.82 -27.88"/>
+                  <path class="r-seg" data-i="3" d="M27.88 -25.82A38 38 0 0 1 37.97 -1.46"/>
+                  <g class="r-needle"><path d="M0 0V-29"/></g>
+                  <circle class="r-hub" r="4.6"/>
+                  <g class="r-pill"><rect x="-17" y="10" width="34" height="18" rx="9"/><text y="22.6">P2</text></g>
+                </g>
+              </svg>
             </div>
             <h3 class="card-title">Credit Risk Prediction</h3>
             <p class="card-text">Four-level credit risk classification behind an API.</p>
@@ -263,23 +311,25 @@
             </div>
           </article>
 
-          <!-- ML Playground (original animation, Uiverse pixel ghost by BlackisPlay) -->
+          <!-- ML Playground: a ghost drags a line until it fits the points -->
           <article class="card">
             <div class="stage">
-              <div class="a-ghost" aria-hidden="true">
-                <div class="ghost">
-                  <div class="g-red">
-                    <div class="g-pupil"></div><div class="g-pupil1"></div>
-                    <div class="g-eye"></div><div class="g-eye1"></div>
-                    <div class="g top0"></div><div class="g top1"></div><div class="g top2"></div><div class="g top3"></div><div class="g top4"></div>
-                    <div class="g st0"></div><div class="g st1"></div><div class="g st2"></div><div class="g st3"></div><div class="g st4"></div><div class="g st5"></div>
-                    <div class="f0 an1"></div><div class="f1 an2"></div><div class="f1 an3"></div><div class="f1 an4"></div><div class="f0 an5"></div><div class="f0 an6"></div>
-                    <div class="f0 an7"></div><div class="f0 an8"></div><div class="f1 an9"></div><div class="f1 an10"></div><div class="f0 an11"></div><div class="f0 an12"></div>
-                    <div class="f0 an13"></div><div class="f1 an14"></div><div class="f1 an15"></div><div class="f1 an16"></div><div class="f1 an17"></div><div class="f0 an18"></div>
-                  </div>
-                  <div class="g-shadow"></div>
-                </div>
-              </div>
+              <svg class="a-fit" viewBox="0 0 240 130" aria-hidden="true" data-scene="fit">
+                <path class="f-axis" d="M26 18V112H206"/>
+                <g class="f-res"></g>
+                <line class="f-line" x1="26" y1="78" x2="198" y2="78"/>
+                <g class="f-pts"></g>
+                <g class="f-ghost" transform="translate(214 78)">
+                  <g class="f-body">
+                    <path class="f-shape" d="M-11 13V-2A11 11 0 0 1 11 -2V13L7.33 10L3.67 13L0 10L-3.67 13L-7.33 10Z"/>
+                    <g class="f-eyes">
+                      <ellipse cx="-4.2" cy="-2.5" rx="3" ry="3.6"/><ellipse cx="4.2" cy="-2.5" rx="3" ry="3.6"/>
+                      <circle class="f-pupil" cx="-5.4" cy="-2" r="1.7"/><circle class="f-pupil" cx="3" cy="-2" r="1.7"/>
+                    </g>
+                    <path class="f-happy" d="M-6.8 -1.6q2.6 -3.4 5.2 0M1.6 -1.6q2.6 -3.4 5.2 0"/>
+                  </g>
+                </g>
+              </svg>
             </div>
             <h3 class="card-title">ML Playground</h3>
             <p class="card-text">ML algorithms from scratch, trained live against scikit-learn.</p>
@@ -290,22 +340,23 @@
             </div>
           </article>
 
-          <!-- BitBot (original animation) -->
+          <!-- BitBot: a question comes in, the bot pulls a passage from its documents and answers with it -->
           <article class="card">
             <div class="stage">
-              <div class="a-bot" aria-hidden="true">
-                <div class="chatbot-animation">
-                  <div class="bot-head">
-                    <div class="bot-eyes"><div class="eye"></div><div class="eye"></div></div>
-                    <div class="bot-mouth"></div>
-                  </div>
-                  <div class="chat-bubbles">
-                    <div class="bubble bubble-1">Hi!</div>
-                    <div class="bubble bubble-2">How can I help?</div>
-                    <div class="bubble bubble-3">Ask me anything</div>
-                  </div>
-                  <div class="typing-indicator"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+              <div class="a-rag" aria-hidden="true">
+                <div class="r-docs">
+                  <span class="r-doc r-doc3"></span>
+                  <span class="r-doc r-doc2"></span>
+                  <span class="r-doc r-doc1"><b></b><b></b><b class="r-hl"></b><b></b><b></b></span>
                 </div>
+                <span class="r-snip"></span>
+                <div class="r-bot">
+                  <span class="r-eye"><i></i></span><span class="r-eye"><i></i></span>
+                  <span class="r-mouth"></span>
+                </div>
+                <div class="r-q"><b></b><b></b></div>
+                <div class="r-typing"><i></i><i></i><i></i></div>
+                <div class="r-a"><b></b><b></b><span class="r-cite"></span></div>
               </div>
             </div>
             <h3 class="card-title">BitBot</h3>
@@ -347,6 +398,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="/script.js"></script>
 </body>
 </html>
