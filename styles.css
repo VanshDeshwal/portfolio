@@ -286,3 +286,61 @@ a { color: inherit; }
   .theme-toggle { top: 14px; right: 14px; }
 }
 
+/* ---------- Write-up pages (/work/) ---------- */
+.work-top { padding: 28px 0 0; }
+.back {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none;
+  transition: color .18s ease;
+}
+.back:hover { color: var(--ink); }
+.back svg { width: 14px; height: 14px; }
+.work { max-width: 760px; padding: 56px 0 72px; }
+.work-meta { font: 500 12px/1 var(--mono); letter-spacing: .06em; color: var(--accent); text-transform: uppercase; }
+.work-title { margin-top: 14px; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -.03em; color: var(--ink); }
+.work-sub { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.work-sub b { font-weight: 500; color: var(--ink); }
+.work-lead { margin-top: 20px; font-size: clamp(17px, 1.9vw, 19px); line-height: 1.55; color: var(--text); max-width: 62ch; }
+.work-stage { height: 280px; margin-top: 32px; border: 1px solid var(--line); }
+.work-stage > .a-trade, .work-stage > .a-blok, .work-stage > .a-lab, .work-stage > .a-jobs { scale: 1.45; }
+.work-h { margin-top: 44px; font-size: 19px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.work-list { margin-top: 14px; padding-left: 0; list-style: none; display: grid; gap: 10px; }
+.work-list li { position: relative; padding-left: 22px; font-size: 16px; line-height: 1.55; }
+.work-list li::before { content: ''; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+ol.work-list { counter-reset: n; }
+ol.work-list li { padding-left: 34px; }
+ol.work-list li::before {
+  counter-increment: n; content: counter(n); top: .15em; left: 0; width: 22px; height: 22px;
+  display: grid; place-items: center; background: var(--accent-soft); color: var(--accent);
+  font: 600 12px/1 var(--mono);
+}
+.work-list b { font-weight: 600; color: var(--ink); }
+.work-stack { margin-top: 18px; font: 400 13px/1.4 var(--mono); color: var(--muted); }
+.work-note { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.work-actions { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; }
+.work-quote {
+  margin-top: 28px; padding: 4px 0 4px 18px; border-left: 3px solid var(--warn);
+  font-size: clamp(21px, 2.6vw, 26px); line-height: 1.3; letter-spacing: -.015em; color: var(--ink);
+}
+.stats { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stat { padding: 16px 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.stat-n { display: block; font: 500 26px/1.1 var(--mono); letter-spacing: -.02em; color: var(--ink); }
+.stat-n.is-warn { color: var(--warn); }
+.stat p { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--text); }
+.split { margin-top: 16px; }
+.split-bar { display: flex; height: 38px; border-radius: 9px; overflow: hidden; font: 500 12px/1 var(--mono); }
+.split-bar span { display: flex; align-items: center; padding: 0 12px; white-space: nowrap; }
+.split-train { flex: 60; background: var(--accent-soft); color: var(--accent); }
+.split-val { flex: 15; background: var(--tile); color: var(--ink); border-inline: 2px solid var(--bg); }
+.split-test { flex: 25; background: color-mix(in srgb, var(--warn) 16%, var(--surface)); color: var(--warn); }
+.split-axis { display: flex; justify-content: space-between; margin-top: 8px; font: 400 12px/1 var(--mono); color: var(--muted); }
+.work-foot { max-width: 760px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 0 40px; border-top: 1px solid var(--line); font-size: 14px; }
+.work-foot a { color: var(--muted); text-decoration: none; }
+.work-foot a:hover { color: var(--ink); }
+@media (max-width: 640px) {
+  .work { padding: 40px 0 56px; }
+  .work-stage { height: 220px; }
+  .work-stage > .a-trade, .work-stage > .a-blok, .work-stage > .a-lab, .work-stage > .a-jobs { scale: 1.15; }
+  .stats { grid-template-columns: 1fr; }
+  .work-top { padding-top: 22px; }
+}

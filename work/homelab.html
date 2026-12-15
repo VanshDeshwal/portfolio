@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home lab · Vansh Deshwal</title>
+  <meta name="description" content="A Proxmox server at home running my services, with metrics, alerting and an external watchdog; reached only through zero-trust tunnels, with no open ports.">
+  <meta name="author" content="Vansh Deshwal">
+  <link rel="canonical" href="https://portfolio.deshwal.fyi/work/homelab.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://portfolio.deshwal.fyi/work/homelab.html">
+  <meta property="og:title" content="Home lab · Vansh Deshwal">
+  <meta property="og:description" content="A Proxmox server at home running my services, with metrics, alerting and an external watchdog; reached only through zero-trust tunnels, with no open ports.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/animations.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('vd-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+  </button>
+
+  <header class="wrap work-top">
+    <a class="back" href="/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5"/></svg> Vansh Deshwal</a>
+  </header>
+
+  <main class="wrap work">
+    <p class="work-meta">2026</p>
+    <h1 class="work-title">Home lab</h1>
+    <p class="work-lead">A Proxmox server at home running my services, with metrics, alerting and an external watchdog; reached only through zero-trust tunnels, with no open ports.</p>
+    <div class="stage work-stage">
+      <div class="a-lab" aria-hidden="true">
+                <div class="l-rack">
+                  <div class="l-unit"><i class="l-led"></i><i class="l-led d2"></i><b></b></div>
+                  <div class="l-unit"><i class="l-led d3"></i><i class="l-led d1"></i><b></b></div>
+                  <div class="l-unit"><i class="l-led d2"></i><i class="l-led d4"></i><b></b></div>
+                  <div class="l-unit"><i class="l-led d4"></i><i class="l-led"></i><b></b></div>
+                </div>
+                <div class="l-side">
+                  <svg class="l-pulse" viewBox="0 0 120 48">
+                    <path class="l-base" d="M0 28H120"/>
+                    <path class="l-beat" pathLength="100" d="M0 28H34L40 28L45 14L51 40L56 6L62 34L66 28H120"/>
+                  </svg>
+                  <div class="l-wall">
+                    <span class="l-lock"><svg viewBox="0 0 20 20"><path class="l-shackle" d="M6.5 9V6.8a3.5 3.5 0 0 1 7 0V9"/><rect x="4.5" y="8.6" width="11" height="8.4" rx="2.2"/></svg></span>
+                    <span class="l-watch"><svg viewBox="0 0 20 20"><path d="M5.5 10.4l3 3 6-6.6"/></svg></span>
+                  </div>
+                </div>
+              </div>
+    </div>
+    <h2 class="work-h">How it works</h2>
+    <ul class="work-list">
+      <li><b>Proxmox</b> runs my services at home.</li>
+      <li><b>Metrics</b> in VictoriaMetrics, with Grafana on top.</li>
+      <li><b>Alerting, plus an external watchdog.</b></li>
+      <li><b>No open ports.</b> It is reached only through zero-trust tunnels behind Cloudflare Access.</li>
+    </ul>
+    <p class="work-stack">Proxmox · VictoriaMetrics · Grafana · Cloudflare Access</p>
+    <p class="work-note">A personal setup, described without hostnames or addresses.</p>
+  </main>
+
+  <footer class="wrap work-foot">
+    <a href="/#projects">All projects</a>
+    <a href="mailto:vanshdeshwal66@gmail.com">vanshdeshwal66@gmail.com</a>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
