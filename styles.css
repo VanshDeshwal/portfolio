@@ -363,3 +363,7 @@ ol.work-list li::before {
 .top-link:hover { color: var(--ink); background: var(--stage); }
 .top-link svg { width: 18px; height: 18px; }
 @media (max-width: 640px) { .top-bar { top: 14px; } }
+
+/* Title first, then the animation, then the line */
+.grid > .card > .card-title { order: -1; padding-top: 4px; }
+.grid > .card > .card-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
