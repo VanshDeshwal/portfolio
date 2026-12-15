@@ -1,0 +1,527 @@
+/* Card animations. Each one tells what the project is with no reading.
+   Base styles are the meaningful end state, so prefers-reduced-motion (animation: none) shows a still that still reads. */
+
+:root { --device: #23262c; --screen: #f6f6f3; --tile: #e3e4e8; --tile-2: #d3d5db; }
+[data-theme="dark"] { --device: #0b0c0e; --screen: #2a2d33; --tile: #3a3d44; --tile-2: #474b53; }
+
+.is-paused *, .is-paused *::before, .is-paused *::after { animation-play-state: paused !important; }
+
+/* =========================================================
+   1. Trading research: a price line draws itself; each test gate it passes gets a check. The lock = pre-registered.
+   ========================================================= */
+.a-trade { width: min(250px, 92%); height: auto; overflow: visible; }
+.t-grid path { stroke: var(--line-strong); stroke-width: 1; fill: none; opacity: .7; }
+.t-gate-line { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 3 4; fill: none; opacity: .55; }
+.t-line { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.t-area { fill: var(--accent); fill-opacity: .1; }
+.t-line, .t-area { animation: tDraw 6.5s cubic-bezier(.45, .05, .55, .95) infinite; }
+.t-body { fill: var(--ink); }
+.t-shackle { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; animation: tLock 6.5s ease infinite; }
+.t-check circle { fill: var(--ok); }
+.t-check path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.t-check { transform-box: fill-box; transform-origin: center; }
+.t-check1 { animation: tCheck1 6.5s ease infinite; }
+.t-check2 { animation: tCheck2 6.5s ease infinite; }
+
+@keyframes tDraw {
+  0%, 12% { clip-path: inset(-10% 100% -10% 0); opacity: 1; }
+  70%, 90% { clip-path: inset(-10% 0 -10% 0); opacity: 1; }
+  97%, 100% { clip-path: inset(-10% 0 -10% 0); opacity: 0; }
+}
+@keyframes tLock {
+  0%, 3% { transform: translateY(-4px); }
+  9%, 100% { transform: translateY(0); }
+}
+@keyframes tCheck1 {
+  0%, 37% { transform: scale(0); opacity: 0; }
+  41% { transform: scale(1.18); opacity: 1; }
+  44%, 90% { transform: scale(1); opacity: 1; }
+  97%, 100% { transform: scale(1); opacity: 0; }
+}
+@keyframes tCheck2 {
+  0%, 58% { transform: scale(0); opacity: 0; }
+  62% { transform: scale(1.18); opacity: 1; }
+  65%, 90% { transform: scale(1); opacity: 1; }
+  97%, 100% { transform: scale(1); opacity: 0; }
+}
+
+/* =========================================================
+   2. Blok: the phone buzzes and an alert drops in; the tablet behind it lights a dot too.
+   ========================================================= */
+.a-blok { position: relative; width: 220px; height: 150px; }
+.b-tablet {
+  position: absolute; left: 86px; top: 24px; width: 134px; height: 100px;
+  padding: 5px; border-radius: 13px; background: var(--device);
+}
+.b-tscreen {
+  position: relative; height: 100%; border-radius: 8px; background: var(--screen);
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 6px; padding: 8px 8px 8px 30px;
+}
+.b-tscreen i { border-radius: 5px; background: var(--tile); }
+.b-tdot {
+  position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--warn); box-shadow: 0 0 0 2px var(--screen);
+  animation: bDot 5s ease infinite;
+}
+.b-phone {
+  position: absolute; left: 38px; top: 10px; width: 72px; height: 130px;
+  padding: 4px; border-radius: 15px; background: var(--device);
+  box-shadow: 0 0 0 3px var(--stage), 0 8px 18px -8px rgba(0, 0, 0, .35);
+  animation: bShake 5s linear infinite;
+  transform-origin: 50% 80%;
+}
+.b-screen { position: relative; height: 100%; border-radius: 11px; background: var(--screen); overflow: hidden; padding: 40px 6px 6px; }
+.b-widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.b-widgets i { height: 28px; border-radius: 6px; background: var(--tile); display: grid; place-items: center; }
+.b-widgets .b-spark svg { width: 20px; height: 10px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.b-alert {
+  position: absolute; top: 6px; left: 4px; right: 4px; height: 28px;
+  display: flex; align-items: center; gap: 5px; padding: 0 6px;
+  border-radius: 8px; background: var(--surface);
+  box-shadow: 0 4px 10px -3px rgba(0, 0, 0, .25), 0 0 0 1px var(--line);
+  animation: bAlert 5s cubic-bezier(.3, 1.3, .5, 1) infinite;
+}
+.b-adot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+.b-lines { flex: 1; display: grid; gap: 3px; }
+.b-lines b { display: block; height: 3px; border-radius: 2px; background: var(--tile-2); }
+.b-lines b + b { width: 60%; }
+.b-buzz {
+  position: absolute; top: 60px; width: 14px; height: 30px; border-radius: 50%;
+  border: 2px solid transparent; border-left-color: var(--muted);
+  animation: bBuzz 5s ease infinite;
+}
+.b-buzz-l { left: 22px; }
+.b-buzz-r { left: 14px; top: 54px; height: 42px; width: 20px; animation-delay: .06s; }
+
+@keyframes bAlert {
+  0%, 18% { transform: translateY(-46px); }
+  26%, 82% { transform: translateY(0); }
+  90%, 100% { transform: translateY(-46px); }
+}
+@keyframes bShake {
+  0%, 22% { transform: rotate(0); }
+  24% { transform: rotate(-4deg); } 26% { transform: rotate(4deg); }
+  28% { transform: rotate(-3.5deg); } 30% { transform: rotate(3.5deg); }
+  32% { transform: rotate(-2deg); } 34% { transform: rotate(1deg); }
+  36%, 100% { transform: rotate(0); }
+}
+@keyframes bBuzz {
+  0%, 22% { opacity: 0; transform: translateX(4px); }
+  26%, 34% { opacity: .9; transform: translateX(0); }
+  40%, 100% { opacity: 0; transform: translateX(-2px); }
+}
+@keyframes bDot {
+  0%, 26% { transform: scale(0); }
+  31% { transform: scale(1.3); }
+  34%, 82% { transform: scale(1); }
+  90%, 100% { transform: scale(0); }
+}
+
+/* =========================================================
+   3. Home lab: a small rack with calm status lights, a heartbeat trace, a closed lock (no open ports)
+      and an outside watchdog that ticks on every beat.
+   ========================================================= */
+.a-lab { display: flex; align-items: center; gap: 16px; }
+.l-rack {
+  width: 74px; padding: 7px; border-radius: 9px; background: var(--device);
+  display: grid; gap: 5px;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .35);
+}
+.l-unit { height: 20px; border-radius: 4px; background: #31353d; display: flex; align-items: center; gap: 4px; padding: 0 7px; }
+.l-unit b { flex: 1; height: 2px; margin-left: 6px; border-radius: 1px; background: #4a4f59; box-shadow: 0 4px 0 #4a4f59, 0 -4px 0 #4a4f59; }
+.l-led { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 6px rgba(52, 211, 153, .8); animation: lBlink 3.4s ease-in-out infinite; }
+.l-led.d1 { animation-duration: 2.6s; animation-delay: -.4s; }
+.l-led.d2 { animation-duration: 4.6s; animation-delay: -1.2s; }
+.l-led.d3 { animation-duration: 2.2s; animation-delay: -.2s; }
+.l-led.d4 { animation-duration: 3s; animation-delay: -.9s; }
+.l-pulse { width: 120px; height: 48px; overflow: visible; }
+.l-base { stroke: var(--line-strong); stroke-width: 1.2; fill: none; }
+.l-beat {
+  fill: none; stroke: var(--ok); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 34 130; animation: lBeat 2.2s linear infinite;
+}
+@keyframes lBlink { 0%, 70%, 100% { opacity: 1; } 82% { opacity: .25; } }
+@keyframes lBeat { from { stroke-dashoffset: 34; } to { stroke-dashoffset: -100; } }
+
+/* =========================================================
+   4. Job tracker: listings scroll past a scanner, one matches and lights up, the phone gets a ping.
+   ========================================================= */
+.a-jobs { display: flex; align-items: center; gap: 20px; }
+.j-feed {
+  position: relative; width: 128px; height: 120px; padding: 0 9px;
+  border-radius: 11px; background: var(--surface); border: 1px solid var(--line);
+  overflow: hidden;
+}
+.j-list { transform: translateY(-120px); animation: jScroll 7s cubic-bezier(.35, 0, .25, 1) infinite; }
+.j-row { height: 24px; display: flex; align-items: center; gap: 7px; padding: 0 5px; margin: 0 -5px; border-radius: 6px; }
+.j-row i { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--tile-2); }
+.j-row b { height: 4px; border-radius: 2px; background: var(--tile); width: 70%; }
+.j-row:nth-child(2n) b { width: 52%; }
+.j-row:nth-child(3n) b { width: 80%; }
+.j-hit b { width: 64% !important; }
+.j-hit { background: var(--accent-soft); animation: jHit 7s ease infinite; }
+.j-hit i { background: var(--accent); animation: jHitI 7s ease infinite; }
+.j-hit b { background: var(--accent); opacity: .45; animation: jHitB 7s ease infinite; }
+.j-scan {
+  position: absolute; left: 0; right: 0; top: 59px; height: 2px;
+  background: var(--accent); opacity: .75;
+  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.j-phone {
+  position: relative; width: 44px; height: 78px; padding: 3px; border-radius: 10px; background: var(--device);
+  animation: jWiggle 7s linear infinite;
+}
+.j-phone::before { content: ''; position: absolute; inset: 3px; border-radius: 7px; background: var(--screen); }
+.j-ping {
+  position: absolute; top: 9px; left: 6px; right: 6px; height: 16px; z-index: 1;
+  display: flex; align-items: center; gap: 3px; padding: 0 4px;
+  border-radius: 4px; background: var(--surface); box-shadow: 0 2px 6px -1px rgba(0, 0, 0, .3);
+  animation: jPing 7s cubic-bezier(.3, 1.4, .5, 1) infinite;
+}
+.j-ping i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+.j-ping b { flex: 1; height: 3px; border-radius: 2px; background: var(--tile-2); }
+.j-ring {
+  position: absolute; inset: -6px; border-radius: 15px; border: 2px solid var(--accent);
+  opacity: 0; animation: jRing 7s ease-out infinite;
+}
+
+@keyframes jScroll {
+  0% { transform: translateY(0); opacity: 0; }
+  5%, 8% { transform: translateY(0); opacity: 1; }
+  52%, 86% { transform: translateY(-120px); opacity: 1; }
+  95%, 100% { transform: translateY(-120px); opacity: 0; }
+}
+@keyframes jHit { 0%, 52% { background: transparent; } 56%, 100% { background: var(--accent-soft); } }
+@keyframes jHitI { 0%, 52% { background: var(--tile-2); } 56%, 100% { background: var(--accent); } }
+@keyframes jHitB { 0%, 52% { background: var(--tile); opacity: 1; } 56%, 100% { background: var(--accent); opacity: .45; } }
+@keyframes jPing {
+  0%, 60% { transform: translateY(-6px) scale(.6); opacity: 0; }
+  65%, 86% { transform: none; opacity: 1; }
+  93%, 100% { transform: none; opacity: 0; }
+}
+@keyframes jRing {
+  0%, 61% { opacity: 0; transform: scale(.9); }
+  63% { opacity: .9; transform: scale(1); }
+  76%, 100% { opacity: 0; transform: scale(1.35); }
+}
+@keyframes jWiggle {
+  0%, 61% { transform: rotate(0); }
+  62.5% { transform: rotate(-6deg); } 64% { transform: rotate(6deg); } 65.5% { transform: rotate(-4deg); } 67% { transform: rotate(3deg); }
+  68.5%, 100% { transform: rotate(0); }
+}
+
+/* =========================================================
+   5. Marketplace Integrity: two identical listings slide together and get flagged.
+   ========================================================= */
+.a-dupe { position: relative; width: 210px; height: 140px; }
+.d-card {
+  position: absolute; top: 22px; width: 68px; height: 96px; padding: 6px;
+  display: flex; flex-direction: column; gap: 6px;
+  border-radius: 10px; background: var(--surface); border: 1.5px solid var(--line);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .3);
+}
+.d-img { display: block; height: 42px; border-radius: 6px; overflow: hidden; background: #dde5f6; }
+[data-theme="dark"] .d-img { background: #2b3550; }
+.d-img svg { display: block; width: 100%; height: 100%; }
+.d-img circle { fill: #f2b544; }
+.d-img path { fill: #6f8bd6; }
+.d-card b { display: block; height: 4px; border-radius: 2px; background: var(--tile-2); }
+.d-card .d-short { width: 60%; }
+.d-card em { display: block; margin-top: auto; height: 7px; width: 42%; border-radius: 2px; background: var(--ink); opacity: .75; }
+.d-left { left: 25px; transform: translateX(37px) rotate(-5deg); border-color: var(--warn); animation: dLeft 5.5s cubic-bezier(.6, 0, .3, 1) infinite; }
+.d-right { left: 117px; transform: translateX(-37px) rotate(4deg); border-color: var(--warn); z-index: 1; animation: dRight 5.5s cubic-bezier(.6, 0, .3, 1) infinite; }
+.d-ring {
+  position: absolute; left: 46px; top: 10px; width: 118px; height: 120px; border-radius: 16px;
+  border: 2px dashed var(--warn); animation: dRing 5.5s ease infinite;
+}
+.d-flag {
+  position: absolute; left: 150px; top: -2px; width: 30px; height: 30px; z-index: 2;
+  display: grid; place-items: center; border-radius: 50%; background: var(--warn);
+  box-shadow: 0 0 0 3px var(--stage);
+  animation: dFlag 5.5s cubic-bezier(.3, 1.5, .5, 1) infinite;
+}
+.d-flag svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.d-flag .d-cloth { fill: #fff; }
+
+@keyframes dLeft {
+  0%, 10% { transform: translateX(0) rotate(0); border-color: var(--line); }
+  40% { transform: translateX(37px) rotate(-5deg); border-color: var(--line); }
+  46%, 82% { transform: translateX(37px) rotate(-5deg); border-color: var(--warn); }
+  96%, 100% { transform: translateX(0) rotate(0); border-color: var(--line); }
+}
+@keyframes dRight {
+  0%, 10% { transform: translateX(0) rotate(0); border-color: var(--line); }
+  40% { transform: translateX(-37px) rotate(4deg); border-color: var(--line); }
+  46%, 82% { transform: translateX(-37px) rotate(4deg); border-color: var(--warn); }
+  96%, 100% { transform: translateX(0) rotate(0); border-color: var(--line); }
+}
+@keyframes dRing {
+  0%, 42% { opacity: 0; transform: scale(1.12); }
+  48%, 82% { opacity: 1; transform: scale(1); }
+  88%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes dFlag {
+  0%, 46% { opacity: 0; transform: scale(0) rotate(-30deg); }
+  52%, 82% { opacity: 1; transform: none; }
+  88%, 100% { opacity: 0; transform: scale(.6); }
+}
+
+/* Home lab extras: lock (no open ports) and outside watchdog. The watchdog ticks as each beat reaches the end of the trace. */
+.l-side { display: grid; gap: 10px; justify-items: start; }
+.l-wall { display: flex; gap: 8px; padding-left: 2px; }
+.l-lock, .l-watch { position: relative; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; }
+.l-lock { background: var(--ink); }
+.l-lock svg, .l-watch svg { width: 14px; height: 14px; }
+.l-lock rect { fill: var(--bg); }
+.l-lock .l-shackle { fill: none; stroke: var(--bg); stroke-width: 1.8; stroke-linecap: round; }
+.l-watch { background: var(--ok); animation: lWatch 2.2s ease-out infinite; }
+.l-watch svg path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.l-watch::after {
+  content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--ok);
+  opacity: 0; animation: lWatchRing 2.2s ease-out infinite;
+}
+@keyframes lWatch { 0%, 44% { transform: scale(1); } 50% { transform: scale(1.12); } 60%, 100% { transform: scale(1); } }
+@keyframes lWatchRing { 0%, 44% { opacity: 0; transform: scale(1); } 48% { opacity: .7; } 80%, 100% { opacity: 0; transform: scale(1.8); } }
+
+/* =========================================================
+   6. Credit Risk Prediction: a card slides in, a light scans it, and the needle settles on one of four
+      risk levels (P1 to P4). Driven by script.js so each applicant lands on a different level.
+   ========================================================= */
+.a-risk { width: min(250px, 92%); height: auto; overflow: visible; }
+.r-card-body { fill: var(--device); }
+.r-chip { fill: #d9b35e; }
+.r-chip-lines { fill: none; stroke: rgba(0, 0, 0, .22); stroke-width: 1; }
+.r-wave { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: 1.6; stroke-linecap: round; }
+.r-digits rect { fill: #fff; fill-opacity: .5; }
+.r-holder { fill: #fff; fill-opacity: .28; }
+.r-card { filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .18)); }
+.r-seg { fill: none; stroke-width: 9; stroke: var(--c); opacity: .22; }
+.r-seg[data-i="0"] { --c: #1f9d6b; }
+.r-seg[data-i="1"] { --c: #8db63c; }
+.r-seg[data-i="2"] { --c: #e9a13b; }
+.r-seg[data-i="3"] { --c: var(--warn); }
+.r-seg.is-on { opacity: 1; }
+.r-needle path { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.r-hub { fill: var(--ink); }
+.r-pill rect { fill: var(--pc, #8db63c); }
+.r-pill text { fill: #fff; font: 600 10.5px/1 var(--mono); letter-spacing: .04em; text-anchor: middle; }
+.r-pill { transform-box: fill-box; transform-origin: center; }
+
+/* =========================================================
+   7. ML Playground: the ghost drags the line step by step (gradient descent) until it fits the points;
+      the error lines shrink, then the ghost cheers. Driven by script.js.
+   ========================================================= */
+.a-fit { width: min(250px, 92%); height: auto; overflow: visible; }
+.f-axis { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-linecap: round; }
+.f-pts circle { fill: var(--accent); }
+.f-res line { stroke: var(--warn); stroke-width: 1.3; stroke-dasharray: 2 2.4; opacity: .75; }
+.f-line { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.f-shape { fill: #ef5a4c; }
+[data-theme="dark"] .f-shape { fill: #f07163; }
+.f-eyes ellipse { fill: #fff; }
+.f-pupil { fill: #1e3a8a; }
+.f-happy { fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; opacity: 0; }
+.a-fit.is-happy .f-eyes { opacity: 0; }
+.a-fit.is-happy .f-happy { opacity: 1; }
+
+/* =========================================================
+   8. BitBot: a question arrives, the bot looks at its documents, pulls the matching passage in,
+      thinks, and answers with a citation. One calm 8 s loop.
+   ========================================================= */
+.a-rag { position: relative; width: 232px; height: 140px; }
+.r-docs { position: absolute; left: 6px; top: 40px; width: 50px; height: 62px; }
+.r-doc {
+  position: absolute; inset: 0; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--line-strong);
+  box-shadow: 0 4px 10px -6px rgba(0, 0, 0, .3);
+}
+.r-doc3 { transform: translate(-5px, 3px) rotate(-9deg); }
+.r-doc2 { transform: translate(3px, -1px) rotate(6deg); }
+.r-doc1 {
+  display: grid; align-content: start; gap: 5px; padding: 10px 7px;
+  animation: rDoc 8s ease infinite;
+}
+.r-doc1 b { display: block; height: 3px; border-radius: 2px; background: var(--tile-2); }
+.r-doc1 b:nth-child(2) { width: 70%; }
+.r-doc1 b:nth-child(4) { width: 85%; }
+.r-doc1 b:nth-child(5) { width: 55%; }
+.r-hl { animation: rHl 8s ease infinite; }
+.r-snip {
+  position: absolute; left: 13px; top: 66px; width: 30px; height: 5px; border-radius: 3px;
+  background: var(--accent); opacity: 0; z-index: 3;
+  animation: rSnip 8s cubic-bezier(.5, 0, .3, 1) infinite;
+}
+.r-bot {
+  position: absolute; left: 80px; top: 76px; width: 46px; height: 42px; z-index: 2;
+  border-radius: 52% 52% 44% 44% / 60% 60% 40% 40%;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 70%, #fff), var(--accent) 70%);
+  box-shadow: 0 8px 16px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+  transform-origin: 50% 100%;
+  animation: rBot 8s ease infinite;
+}
+.r-eye {
+  position: absolute; top: 13px; width: 9px; height: 10px; border-radius: 50%; background: #fff;
+  display: grid; place-items: center; animation: rBlink 8s ease infinite;
+}
+.r-eye:first-child { left: 11px; }
+.r-eye:nth-child(2) { left: 26px; }
+.r-eye i { width: 4.5px; height: 4.5px; border-radius: 50%; background: #16181d; animation: rLook 8s ease infinite; }
+.r-mouth {
+  position: absolute; bottom: 8px; left: 50%; width: 11px; height: 5px; margin-left: -5.5px;
+  border: 2px solid #fff; border-top: 0; border-radius: 0 0 8px 8px;
+  animation: rTalk 8s ease infinite;
+}
+.r-q {
+  position: absolute; right: 4px; top: 10px; width: 96px; padding: 9px 10px;
+  display: grid; gap: 5px; border-radius: 12px 12px 4px 12px;
+  background: var(--surface); border: 1px solid var(--line-strong);
+  transform-origin: 100% 100%; animation: rQ 8s cubic-bezier(.3, 1.3, .5, 1) infinite;
+}
+.r-q b, .r-a b { display: block; height: 3.5px; border-radius: 2px; background: var(--tile-2); }
+.r-q b + b { width: 58%; }
+.r-a b { width: 76%; }
+.r-typing {
+  position: absolute; left: 134px; top: 88px; display: flex; gap: 3px; padding: 7px 9px;
+  border-radius: 12px 12px 12px 4px; background: var(--surface); border: 1px solid var(--line-strong);
+  opacity: 0; animation: rTyping 8s ease infinite;
+}
+.r-typing i { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); animation: rDots 1.1s ease-in-out infinite; }
+.r-typing i:nth-child(2) { animation-delay: .15s; }
+.r-typing i:nth-child(3) { animation-delay: .3s; }
+.r-a {
+  position: absolute; left: 134px; top: 64px; width: 94px; padding: 10px 10px 11px;
+  display: grid; gap: 6px; border-radius: 12px 12px 12px 4px; background: var(--accent);
+  transform-origin: 0 100%; animation: rA 8s cubic-bezier(.3, 1.3, .5, 1) infinite;
+}
+.r-a b { background: rgba(255, 255, 255, .8); transform-origin: left; animation: rABar 8s ease infinite; }
+.r-a b + b { width: 50%; animation-name: rABar2; }
+.r-cite {
+  position: absolute; right: 9px; bottom: 7px; width: 10px; height: 12px; border-radius: 2px;
+  background: #fff; box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--accent) 35%, #fff);
+  animation: rCite 8s cubic-bezier(.3, 1.5, .5, 1) infinite;
+}
+
+@keyframes rQ {
+  0%, 5% { opacity: 0; transform: translateY(6px) scale(.85); }
+  10%, 90% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+@keyframes rLook {
+  0%, 12% { transform: translate(0, 0); }
+  15%, 34% { transform: translate(-2px, 1px); }
+  38%, 48% { transform: translate(0, 0); }
+  52%, 88% { transform: translate(2px, -1px); }
+  94%, 100% { transform: translate(0, 0); }
+}
+@keyframes rBlink { 0%, 44%, 48%, 100% { transform: scaleY(1); } 46% { transform: scaleY(.15); } }
+@keyframes rDoc {
+  0%, 15% { transform: translateY(0); }
+  19%, 30% { transform: translateY(-5px); }
+  36%, 100% { transform: translateY(0); }
+}
+@keyframes rHl {
+  0%, 16% { background: var(--tile-2); }
+  20%, 88% { background: var(--accent); }
+  96%, 100% { background: var(--tile-2); }
+}
+@keyframes rSnip {
+  0%, 22% { opacity: 0; transform: translate(0, -5px); }
+  24% { opacity: 1; transform: translate(0, -5px); }
+  35% { opacity: 1; transform: translate(74px, 30px) scale(.5); }
+  37%, 100% { opacity: 0; transform: translate(74px, 30px) scale(.3); }
+}
+@keyframes rBot {
+  0%, 35% { transform: none; }
+  37.5% { transform: scale(1.1, .9); }
+  40.5% { transform: scale(.96, 1.04); }
+  43%, 54% { transform: none; }
+  57% { transform: translateY(-3px); }
+  60% { transform: none; }
+  63% { transform: translateY(-2px); }
+  66%, 100% { transform: none; }
+}
+@keyframes rTalk {
+  0%, 52%, 70%, 100% { transform: scaleY(1); }
+  55% { transform: scaleY(1.9); } 58% { transform: scaleY(.7); }
+  61% { transform: scaleY(1.7); } 64% { transform: scaleY(.8); } 67% { transform: scaleY(1.5); }
+}
+@keyframes rTyping {
+  0%, 40% { opacity: 0; transform: translateY(4px); }
+  43%, 50% { opacity: 1; transform: none; }
+  52%, 100% { opacity: 0; transform: none; }
+}
+@keyframes rDots { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-3px); opacity: 1; } }
+@keyframes rA {
+  0%, 51% { opacity: 0; transform: scale(.8); }
+  55%, 90% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+@keyframes rABar { 0%, 54% { transform: scaleX(0); } 62%, 100% { transform: scaleX(1); } }
+@keyframes rABar2 { 0%, 60% { transform: scaleX(0); } 67%, 100% { transform: scaleX(1); } }
+@keyframes rCite {
+  0%, 67% { opacity: 0; transform: scale(0); }
+  71%, 100% { opacity: 1; transform: none; }
+}
+
+/* =========================================================
+   Hero: network flows pass a detector; now and then one is caught and held at the gate.
+   ========================================================= */
+.hv-lanes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hv-lanes path { fill: none; stroke: var(--line-strong); stroke-width: 1.2; opacity: .8; }
+.hv-lanes .hv-gate { stroke: var(--muted); stroke-dasharray: 3 5; opacity: .6; }
+.hv-shield {
+  position: absolute; left: 286px; top: 98px; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+}
+.hv-shield svg { width: 15px; height: 15px; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; }
+.hv-dot {
+  position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%;
+  background: var(--muted); opacity: .6;
+  offset-rotate: 0deg; offset-anchor: center; offset-distance: var(--o, 0%);
+  animation: hvFlow var(--t) linear var(--d) infinite;
+}
+.hv-dot.l1 { offset-path: path("M0 70 C150 70 200 160 300 160 S400 90 440 90"); }
+.hv-dot.l2 { offset-path: path("M0 130 C150 130 200 180 300 180 S400 150 440 150"); --g: 67.8%; }
+.hv-dot.l3 { offset-path: path("M0 190 C150 190 200 200 300 200 S400 210 440 210"); }
+.hv-dot.l4 { offset-path: path("M0 250 C150 250 200 220 300 220 S400 270 440 270"); --g: 66.5%; }
+.hv-dot.l5 { offset-path: path("M0 310 C150 310 200 240 300 240 S400 330 440 330"); }
+.hv-bad { background: var(--warn); opacity: 1; offset-distance: var(--g); animation-name: hvCaught; }
+.hv-bad::after {
+  content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid var(--warn);
+  opacity: 0; animation: hvRing var(--t) ease-out var(--d) infinite;
+}
+@keyframes hvFlow {
+  0% { offset-distance: 0%; opacity: 0; }
+  6%, 92% { opacity: .6; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes hvCaught {
+  0% { offset-distance: 0%; opacity: 0; }
+  6% { opacity: 1; }
+  52% { offset-distance: var(--g); opacity: 1; }
+  84% { offset-distance: var(--g); opacity: 1; }
+  92%, 100% { offset-distance: var(--g); opacity: 0; }
+}
+@keyframes hvRing {
+  0%, 51% { opacity: 0; transform: scale(1); }
+  54% { opacity: .9; }
+  70% { opacity: 0; transform: scale(3.2); }
+  71% { opacity: 0; transform: scale(1); }
+  73% { opacity: .7; }
+  86%, 100% { opacity: 0; transform: scale(3); }
+}
+
+/* =========================================================
+   Reduced motion: every stage holds a still that still reads (scripted scenes draw their own still frame).
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .stage *, .stage *::before, .stage *::after, .hero-visual *, .hero-visual *::before, .hero-visual *::after { animation: none !important; transition: none !important; }
+  .l-beat { stroke-dasharray: none; }
+  .j-ring, .b-buzz { opacity: 0; }
+  .r-snip, .r-typing { opacity: 0; }
+  .r-hl { background: var(--accent); }
+  .hv-bad::after { opacity: .5; transform: scale(2.4); }
+  .card, .btn, .menu-pop { transition: none; animation: none; }
+}

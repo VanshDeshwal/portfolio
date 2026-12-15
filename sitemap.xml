@@ -2,14 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://portfolio.deshwal.fyi/</loc>
-    <lastmod>2025-01-26</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-16</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://portfolio.deshwal.fyi/#projects</loc>
-    <lastmod>2025-01-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://portfolio.deshwal.fyi/work/research.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio.deshwal.fyi/work/trading.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio.deshwal.fyi/work/blok.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio.deshwal.fyi/work/homelab.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio.deshwal.fyi/work/jobtracker.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>
