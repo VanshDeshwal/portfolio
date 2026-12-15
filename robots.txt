@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://vanshdeshwal.dev/sitemap.xml
+Sitemap: https://portfolio.deshwal.fyi/sitemap.xml
 
 # Block common crawlers that don't respect robots.txt
 User-agent: SemrushBot
