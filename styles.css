@@ -88,7 +88,7 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 /* ---------- Hero ---------- */
-.hero { display: flex; align-items: center; padding: 112px 0 40px; }
+.hero { position: relative; display: flex; align-items: center; padding: 112px 0 40px; }
 @media (min-width: 1081px) and (min-height: 700px) { .hero { min-height: min(100svh, 820px); padding: 96px 0; } }
 .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
 .hero-visual {
@@ -111,10 +111,6 @@ a { color: inherit; }
 }
 .hero-role { margin-top: 12px; font-size: 15px; color: var(--muted); }
 .hero-choices { margin-top: 36px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.hero-icons { display: flex; gap: 10px; margin-left: 14px; }
-.btn-icon { width: 46px; padding: 0; color: var(--muted); }
-.btn-icon:hover { color: var(--ink); }
-.btn-icon svg { width: 18px; height: 18px; }
 .hero-links { margin-top: 36px; display: flex; gap: 22px; flex-wrap: wrap; }
 .hero-links a {
   display: inline-flex; align-items: center; gap: 7px;
@@ -279,8 +275,6 @@ a { color: inherit; }
   .hero-line { margin-top: 20px; }
   .hero-choices { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .hero-choices > .btn:first-child { grid-column: 1 / -1; }
-  .hero-icons { grid-column: 1 / -1; margin-left: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .btn-icon { width: auto; }
   .menu, .menu .btn { width: 100%; }
   .menu-pop { left: auto; right: 0; }
   .grid { grid-template-columns: 1fr; gap: 16px; }
@@ -361,3 +355,11 @@ ol.work-list li::before {
 .card-link:hover .go { color: var(--ink); transform: translate(2px, -2px); }
 .card-link:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
 .card-link .card-title a:focus-visible { outline: none; }
+
+/* Contact icons: quiet, top of page, beside the theme toggle */
+.top-bar { position: absolute; top: 20px; left: 0; right: 0; margin: 0 auto; height: 40px; display: flex; align-items: center; gap: 4px; }
+.top-link { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--muted); transition: color .18s ease, background .18s ease; }
+.top-link:first-child { margin-left: -9px; }
+.top-link:hover { color: var(--ink); background: var(--stage); }
+.top-link svg { width: 18px; height: 18px; }
+@media (max-width: 640px) { .top-bar { top: 14px; } }
