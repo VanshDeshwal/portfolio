@@ -1,307 +1,71 @@
-/**
- * Theme Management Module
- */
-class ThemeManager {
-  constructor() {
-    this.themeToggle = document.querySelector('.theme-toggle');
-    this.body = document.body;
-    this.currentTheme = localStorage.getItem('portfolio-theme') || 'light';
-    
-    this.init();
+(() => {
+  const root = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Theme toggle */
+  const toggle = document.querySelector('.theme-toggle');
+  const label = () => toggle.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  label();
+  toggle.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('vd-theme', root.dataset.theme);
+    label();
+  });
+
+  /* Resume menu */
+  const menuBtn = document.querySelector('.menu-btn');
+  const menu = document.getElementById('resume-menu');
+  const setMenu = (open) => {
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (open) menu.querySelector('a').focus({ preventScroll: true });
+  };
+  menuBtn.addEventListener('click', (e) => { e.stopPropagation(); setMenu(menu.hidden); });
+  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+
+  /* Pause card animations while off screen */
+  const stages = document.querySelectorAll('.grid .stage');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => en.target.classList.toggle('is-paused', !en.isIntersecting));
+    }, { rootMargin: '80px 0px' });
+    stages.forEach((s) => io.observe(s));
   }
 
-  init() {
-    this.setTheme(this.currentTheme);
-    this.bindEvents();
-  }
+  /* Research chart: "evaluated the usual way" stops at 0.39%, then "deployed honestly" grows to 6.70%. Loops while visible. */
+  const chart = document.querySelector('[data-chart]');
+  const rows = [...chart.querySelectorAll('.chart-row')];
+  const vals = rows.map((r) => r.querySelector('.chart-val'));
+  const note = chart.querySelector('.chart-note');
+  const targets = vals.map((v) => parseFloat(v.dataset.to));
+  const ease = (x) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+  const CYCLE = 9.2;
 
-  setTheme(theme) {
-    this.currentTheme = theme;
-    this.body.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio-theme', theme);
-    
-    // Update theme toggle accessibility
-    this.themeToggle.setAttribute(
-      'aria-label', 
-      `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`
-    );
-  }
+  const draw = (i, p) => {
+    rows[i].style.setProperty('--p', p.toFixed(4));
+    vals[i].textContent = (targets[i] * p).toFixed(2) + '%';
+  };
+  const still = () => { draw(0, 1); draw(1, 1); note.style.opacity = 1; chart.style.opacity = 1; };
 
-  toggleTheme() {
-    const newTheme = this.currentTheme === 'light' ? 'dark' : 'light';
-    this.setTheme(newTheme);
-  }
+  let start = 0, raf = 0;
+  const frame = (now) => {
+    const t = ((now - start) / 1000) % CYCLE;
+    draw(0, ease((t - 0.5) / 0.8));
+    draw(1, ease((t - 1.9) / 2.1));
+    note.style.opacity = t > 4.0 && t < 8.6 ? 1 : 0;
+    chart.style.opacity = t > 8.6 ? Math.max(0, 1 - (t - 8.6) / 0.45) : 1;
+    raf = requestAnimationFrame(frame);
+  };
+  const play = () => { cancelAnimationFrame(raf); start = performance.now(); raf = requestAnimationFrame(frame); };
+  const stop = () => cancelAnimationFrame(raf);
 
-  bindEvents() {
-    this.themeToggle?.addEventListener('click', () => this.toggleTheme());
-    
-    // Keyboard support
-    this.themeToggle?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        this.toggleTheme();
-      }
-    });
-  }
-}
-
-/**
- * Smooth Scroll Management Module
- */
-class ScrollManager {
-  constructor() {
-    this.init();
-  }
-
-  init() {
-    this.bindEvents();
-  }
-
-  bindEvents() {
-    // Smooth scroll for anchor links
-    document.addEventListener('click', (e) => {
-      const link = e.target.closest('a[href^="#"]');
-      if (link) {
-        e.preventDefault();
-        const targetId = link.getAttribute('href').slice(1);
-        const targetElement = document.getElementById(targetId);
-        
-        if (targetElement) {
-          this.scrollToElement(targetElement);
-        }
-      }
-    });
-  }
-
-  scrollToElement(element) {
-    const offsetTop = element.offsetTop - 80; // Account for fixed header
-    
-    window.scrollTo({
-      top: offsetTop,
-      behavior: 'smooth'
-    });
-  }
-}
-
-/**
- * Animation Management Module
- */
-class AnimationManager {
-  constructor() {
-    this.init();
-  }
-
-  init() {
-    this.initScrollAnimations();
-    this.initLazyLoading();
-  }
-
-  initScrollAnimations() {
-    if (!('IntersectionObserver' in window)) return;
-
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-        }
-      });
-    }, observerOptions);
-
-    // Observe project cards for staggered animations
-    document.querySelectorAll('.project-card').forEach((card, index) => {
-      card.style.opacity = '0';
-      card.style.transform = 'translateY(20px)';
-      card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
-      
-      observer.observe(card);
-    });
-  }
-
-  initLazyLoading() {
-    if (!('IntersectionObserver' in window)) return;
-
-    const imageObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const img = entry.target;
-          if (img.dataset.src) {
-            img.src = img.dataset.src;
-            img.classList.remove('lazy');
-            imageObserver.unobserve(img);
-          }
-        }
-      });
-    });
-
-    document.querySelectorAll('img[data-src]').forEach(img => {
-      imageObserver.observe(img);
-    });
-  }
-}
-
-/**
- * Performance Utilities
- */
-class PerformanceUtils {
-  static debounce(func, wait, immediate = false) {
-    let timeout;
-    return function executedFunction(...args) {
-      const later = () => {
-        timeout = null;
-        if (!immediate) func(...args);
-      };
-      const callNow = immediate && !timeout;
-      clearTimeout(timeout);
-      timeout = setTimeout(later, wait);
-      if (callNow) func(...args);
-    };
-  }
-
-  static throttle(func, limit) {
-    let inThrottle;
-    return function(...args) {
-      if (!inThrottle) {
-        func.apply(this, args);
-        inThrottle = true;
-        setTimeout(() => inThrottle = false, limit);
-      }
-    };
-  }
-}
-
-/**
- * Analytics and Tracking (if needed)
- */
-class Analytics {
-  constructor() {
-    this.trackingEnabled = this.hasConsent();
-  }
-
-  hasConsent() {
-    // Check for user consent for analytics
-    return localStorage.getItem('analytics-consent') === 'true';
-  }
-
-  trackEvent(eventName, properties = {}) {
-    if (!this.trackingEnabled) return;
-    
-    // Add your analytics tracking here
-    console.log('Event tracked:', eventName, properties);
-  }
-
-  trackPageView(page) {
-    if (!this.trackingEnabled) return;
-    
-    // Add your page view tracking here
-    console.log('Page view tracked:', page);
-  }
-}
-
-/**
- * Main Portfolio Application
- */
-class PortfolioApp {
-  constructor() {
-    this.modules = {};
-    this.init();
-  }
-
-  init() {
-    // Initialize all modules
-    this.modules.theme = new ThemeManager();
-    this.modules.scroll = new ScrollManager();
-    this.modules.animation = new AnimationManager();
-    this.modules.analytics = new Analytics();
-
-    // Track initial page load
-    this.modules.analytics.trackPageView(window.location.pathname);
-
-    // Add global event listeners
-    this.bindGlobalEvents();
-  }
-
-  bindGlobalEvents() {
-    // Handle external link clicks
-    document.addEventListener('click', (e) => {
-      const link = e.target.closest('a[target="_blank"]');
-      if (link) {
-        this.modules.analytics.trackEvent('external_link_click', {
-          url: link.href,
-          text: link.textContent.trim()
-        });
-      }
-    });
-
-    // Handle project interactions
-    document.addEventListener('click', (e) => {
-      const projectCard = e.target.closest('.project-card');
-      if (projectCard) {
-        const projectTitle = projectCard.querySelector('.project-title')?.textContent;
-        this.modules.analytics.trackEvent('project_interaction', {
-          project: projectTitle
-        });
-      }
-    });
-
-    // Handle theme toggle
-    document.addEventListener('click', (e) => {
-      if (e.target.closest('.theme-toggle')) {
-        this.modules.analytics.trackEvent('theme_toggle', {
-          new_theme: this.modules.theme.currentTheme
-        });
-      }
-    });
-
-    // Handle scroll events (throttled)
-    window.addEventListener('scroll', 
-      PerformanceUtils.throttle(() => {
-        this.handleScroll();
-      }, 100)
-    );
-
-    // Handle resize events (debounced)
-    window.addEventListener('resize',
-      PerformanceUtils.debounce(() => {
-        this.handleResize();
-      }, 250)
-    );
-  }
-
-  handleScroll() {
-    // Add scroll-based functionality here if needed
-    const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
-    
-    // You could add a scroll progress indicator here
-    this.updateScrollProgress(scrollPercent);
-  }
-
-  handleResize() {
-    // Handle responsive layout adjustments if needed
-    console.log('Window resized:', window.innerWidth, window.innerHeight);
-  }
-
-  updateScrollProgress(percent) {
-    // This could update a progress bar or trigger animations
-    document.documentElement.style.setProperty('--scroll-progress', `${percent}%`);
-  }
-}
-
-// Initialize the application when DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
-  new PortfolioApp();
-});
-
-// Handle page visibility changes for analytics
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    console.log('Page hidden');
+  if (reduce.matches || !('IntersectionObserver' in window)) {
+    still();
   } else {
-    console.log('Page visible');
+    draw(0, 0); draw(1, 0); note.style.opacity = 0;
+    new IntersectionObserver((entries) => {
+      entries.forEach((en) => (en.isIntersecting ? play() : stop()));
+    }, { threshold: 0.55 }).observe(chart);
   }
-});
+})();

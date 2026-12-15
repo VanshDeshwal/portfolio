@@ -1,0 +1,418 @@
+/* Card animations. Each one tells what the project is with no reading.
+   Base styles are the meaningful end state, so prefers-reduced-motion (animation: none) shows a still that still reads. */
+
+:root { --device: #23262c; --screen: #f6f6f3; --tile: #e3e4e8; --tile-2: #d3d5db; }
+[data-theme="dark"] { --device: #0b0c0e; --screen: #2a2d33; --tile: #3a3d44; --tile-2: #474b53; }
+
+.stage.is-paused *, .stage.is-paused *::before, .stage.is-paused *::after { animation-play-state: paused !important; }
+
+/* =========================================================
+   1. Trading research: a price line draws itself; each test gate it passes gets a check. The lock = pre-registered.
+   ========================================================= */
+.a-trade { width: min(250px, 92%); height: auto; overflow: visible; }
+.t-grid path { stroke: var(--line-strong); stroke-width: 1; fill: none; opacity: .7; }
+.t-gate-line { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 3 4; fill: none; opacity: .55; }
+.t-line { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.t-area { fill: var(--accent); fill-opacity: .1; }
+.t-line, .t-area { animation: tDraw 6.5s cubic-bezier(.45, .05, .55, .95) infinite; }
+.t-body { fill: var(--ink); }
+.t-shackle { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; animation: tLock 6.5s ease infinite; }
+.t-check circle { fill: var(--ok); }
+.t-check path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.t-check { transform-box: fill-box; transform-origin: center; }
+.t-check1 { animation: tCheck1 6.5s ease infinite; }
+.t-check2 { animation: tCheck2 6.5s ease infinite; }
+
+@keyframes tDraw {
+  0%, 12% { clip-path: inset(-10% 100% -10% 0); opacity: 1; }
+  70%, 90% { clip-path: inset(-10% 0 -10% 0); opacity: 1; }
+  97%, 100% { clip-path: inset(-10% 0 -10% 0); opacity: 0; }
+}
+@keyframes tLock {
+  0%, 3% { transform: translateY(-4px); }
+  9%, 100% { transform: translateY(0); }
+}
+@keyframes tCheck1 {
+  0%, 37% { transform: scale(0); opacity: 0; }
+  41% { transform: scale(1.18); opacity: 1; }
+  44%, 90% { transform: scale(1); opacity: 1; }
+  97%, 100% { transform: scale(1); opacity: 0; }
+}
+@keyframes tCheck2 {
+  0%, 58% { transform: scale(0); opacity: 0; }
+  62% { transform: scale(1.18); opacity: 1; }
+  65%, 90% { transform: scale(1); opacity: 1; }
+  97%, 100% { transform: scale(1); opacity: 0; }
+}
+
+/* =========================================================
+   2. Blok: the phone buzzes and an alert drops in; the tablet behind it lights a dot too.
+   ========================================================= */
+.a-blok { position: relative; width: 220px; height: 150px; }
+.b-tablet {
+  position: absolute; left: 86px; top: 24px; width: 134px; height: 100px;
+  padding: 5px; border-radius: 13px; background: var(--device);
+}
+.b-tscreen {
+  position: relative; height: 100%; border-radius: 8px; background: var(--screen);
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 6px; padding: 8px 8px 8px 30px;
+}
+.b-tscreen i { border-radius: 5px; background: var(--tile); }
+.b-tdot {
+  position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--warn); box-shadow: 0 0 0 2px var(--screen);
+  animation: bDot 5s ease infinite;
+}
+.b-phone {
+  position: absolute; left: 38px; top: 10px; width: 72px; height: 130px;
+  padding: 4px; border-radius: 15px; background: var(--device);
+  box-shadow: 0 0 0 3px var(--stage), 0 8px 18px -8px rgba(0, 0, 0, .35);
+  animation: bShake 5s linear infinite;
+  transform-origin: 50% 80%;
+}
+.b-screen { position: relative; height: 100%; border-radius: 11px; background: var(--screen); overflow: hidden; padding: 40px 6px 6px; }
+.b-widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.b-widgets i { height: 28px; border-radius: 6px; background: var(--tile); display: grid; place-items: center; }
+.b-widgets .b-spark svg { width: 20px; height: 10px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.b-alert {
+  position: absolute; top: 6px; left: 4px; right: 4px; height: 28px;
+  display: flex; align-items: center; gap: 5px; padding: 0 6px;
+  border-radius: 8px; background: var(--surface);
+  box-shadow: 0 4px 10px -3px rgba(0, 0, 0, .25), 0 0 0 1px var(--line);
+  animation: bAlert 5s cubic-bezier(.3, 1.3, .5, 1) infinite;
+}
+.b-adot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+.b-lines { flex: 1; display: grid; gap: 3px; }
+.b-lines b { display: block; height: 3px; border-radius: 2px; background: var(--tile-2); }
+.b-lines b + b { width: 60%; }
+.b-buzz {
+  position: absolute; top: 60px; width: 14px; height: 30px; border-radius: 50%;
+  border: 2px solid transparent; border-left-color: var(--muted);
+  animation: bBuzz 5s ease infinite;
+}
+.b-buzz-l { left: 22px; }
+.b-buzz-r { left: 14px; top: 54px; height: 42px; width: 20px; animation-delay: .06s; }
+
+@keyframes bAlert {
+  0%, 18% { transform: translateY(-46px); }
+  26%, 82% { transform: translateY(0); }
+  90%, 100% { transform: translateY(-46px); }
+}
+@keyframes bShake {
+  0%, 22% { transform: rotate(0); }
+  24% { transform: rotate(-4deg); } 26% { transform: rotate(4deg); }
+  28% { transform: rotate(-3.5deg); } 30% { transform: rotate(3.5deg); }
+  32% { transform: rotate(-2deg); } 34% { transform: rotate(1deg); }
+  36%, 100% { transform: rotate(0); }
+}
+@keyframes bBuzz {
+  0%, 22% { opacity: 0; transform: translateX(4px); }
+  26%, 34% { opacity: .9; transform: translateX(0); }
+  40%, 100% { opacity: 0; transform: translateX(-2px); }
+}
+@keyframes bDot {
+  0%, 26% { transform: scale(0); }
+  31% { transform: scale(1.3); }
+  34%, 82% { transform: scale(1); }
+  90%, 100% { transform: scale(0); }
+}
+
+/* =========================================================
+   3. Home lab: a small rack with blinking lights and a heartbeat trace.
+   ========================================================= */
+.a-lab { display: flex; align-items: center; gap: 16px; }
+.l-rack {
+  width: 74px; padding: 7px; border-radius: 9px; background: var(--device);
+  display: grid; gap: 5px;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .35);
+}
+.l-unit { height: 20px; border-radius: 4px; background: #31353d; display: flex; align-items: center; gap: 4px; padding: 0 7px; }
+.l-unit b { flex: 1; height: 2px; margin-left: 6px; border-radius: 1px; background: #4a4f59; box-shadow: 0 4px 0 #4a4f59, 0 -4px 0 #4a4f59; }
+.l-led { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 6px rgba(52, 211, 153, .8); animation: lBlink 1.7s steps(1) infinite; }
+.l-led.d1 { animation-duration: 1.1s; animation-delay: -.4s; }
+.l-led.d2 { animation-duration: 2.3s; animation-delay: -1.2s; }
+.l-led.d3 { animation-duration: .9s; animation-delay: -.2s; }
+.l-led.d4 { animation-duration: 1.5s; animation-delay: -.9s; }
+.l-pulse { width: 120px; height: 48px; overflow: visible; }
+.l-base { stroke: var(--line-strong); stroke-width: 1.2; fill: none; }
+.l-beat {
+  fill: none; stroke: var(--ok); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 34 130; animation: lBeat 2.2s linear infinite;
+}
+@keyframes lBlink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+@keyframes lBeat { from { stroke-dashoffset: 34; } to { stroke-dashoffset: -100; } }
+
+/* =========================================================
+   4. Job tracker: listings scroll past a scanner, one matches and lights up, the phone gets a ping.
+   ========================================================= */
+.a-jobs { display: flex; align-items: center; gap: 20px; }
+.j-feed {
+  position: relative; width: 128px; height: 120px; padding: 0 9px;
+  border-radius: 11px; background: var(--surface); border: 1px solid var(--line);
+  overflow: hidden;
+}
+.j-list { transform: translateY(-120px); animation: jScroll 7s cubic-bezier(.35, 0, .25, 1) infinite; }
+.j-row { height: 24px; display: flex; align-items: center; gap: 7px; padding: 0 5px; margin: 0 -5px; border-radius: 6px; }
+.j-row i { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--tile-2); }
+.j-row b { height: 4px; border-radius: 2px; background: var(--tile); width: 70%; }
+.j-row:nth-child(2n) b { width: 52%; }
+.j-row:nth-child(3n) b { width: 80%; }
+.j-hit b { width: 64% !important; }
+.j-hit { background: var(--accent-soft); animation: jHit 7s ease infinite; }
+.j-hit i { background: var(--accent); animation: jHitI 7s ease infinite; }
+.j-hit b { background: var(--accent); opacity: .45; animation: jHitB 7s ease infinite; }
+.j-scan {
+  position: absolute; left: 0; right: 0; top: 59px; height: 2px;
+  background: var(--accent); opacity: .75;
+  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.j-phone {
+  position: relative; width: 44px; height: 78px; padding: 3px; border-radius: 10px; background: var(--device);
+  animation: jWiggle 7s linear infinite;
+}
+.j-phone::before { content: ''; position: absolute; inset: 3px; border-radius: 7px; background: var(--screen); }
+.j-ping {
+  position: absolute; top: 9px; left: 6px; right: 6px; height: 16px; z-index: 1;
+  display: flex; align-items: center; gap: 3px; padding: 0 4px;
+  border-radius: 4px; background: var(--surface); box-shadow: 0 2px 6px -1px rgba(0, 0, 0, .3);
+  animation: jPing 7s cubic-bezier(.3, 1.4, .5, 1) infinite;
+}
+.j-ping i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+.j-ping b { flex: 1; height: 3px; border-radius: 2px; background: var(--tile-2); }
+.j-ring {
+  position: absolute; inset: -6px; border-radius: 15px; border: 2px solid var(--accent);
+  opacity: 0; animation: jRing 7s ease-out infinite;
+}
+
+@keyframes jScroll {
+  0% { transform: translateY(0); opacity: 0; }
+  5%, 8% { transform: translateY(0); opacity: 1; }
+  52%, 86% { transform: translateY(-120px); opacity: 1; }
+  95%, 100% { transform: translateY(-120px); opacity: 0; }
+}
+@keyframes jHit { 0%, 52% { background: transparent; } 56%, 100% { background: var(--accent-soft); } }
+@keyframes jHitI { 0%, 52% { background: var(--tile-2); } 56%, 100% { background: var(--accent); } }
+@keyframes jHitB { 0%, 52% { background: var(--tile); opacity: 1; } 56%, 100% { background: var(--accent); opacity: .45; } }
+@keyframes jPing {
+  0%, 60% { transform: translateY(-6px) scale(.6); opacity: 0; }
+  65%, 86% { transform: none; opacity: 1; }
+  93%, 100% { transform: none; opacity: 0; }
+}
+@keyframes jRing {
+  0%, 61% { opacity: 0; transform: scale(.9); }
+  63% { opacity: .9; transform: scale(1); }
+  76%, 100% { opacity: 0; transform: scale(1.35); }
+}
+@keyframes jWiggle {
+  0%, 61% { transform: rotate(0); }
+  62.5% { transform: rotate(-6deg); } 64% { transform: rotate(6deg); } 65.5% { transform: rotate(-4deg); } 67% { transform: rotate(3deg); }
+  68.5%, 100% { transform: rotate(0); }
+}
+
+/* =========================================================
+   5. Marketplace Integrity: two identical listings slide together and get flagged.
+   ========================================================= */
+.a-dupe { position: relative; width: 210px; height: 140px; }
+.d-card {
+  position: absolute; top: 22px; width: 68px; height: 96px; padding: 6px;
+  display: flex; flex-direction: column; gap: 6px;
+  border-radius: 10px; background: var(--surface); border: 1.5px solid var(--line);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .3);
+}
+.d-img { display: block; height: 42px; border-radius: 6px; overflow: hidden; background: #dde5f6; }
+[data-theme="dark"] .d-img { background: #2b3550; }
+.d-img svg { display: block; width: 100%; height: 100%; }
+.d-img circle { fill: #f2b544; }
+.d-img path { fill: #6f8bd6; }
+.d-card b { display: block; height: 4px; border-radius: 2px; background: var(--tile-2); }
+.d-card .d-short { width: 60%; }
+.d-card em { display: block; margin-top: auto; height: 7px; width: 42%; border-radius: 2px; background: var(--ink); opacity: .75; }
+.d-left { left: 25px; transform: translateX(37px) rotate(-5deg); border-color: var(--warn); animation: dLeft 5.5s cubic-bezier(.6, 0, .3, 1) infinite; }
+.d-right { left: 117px; transform: translateX(-37px) rotate(4deg); border-color: var(--warn); z-index: 1; animation: dRight 5.5s cubic-bezier(.6, 0, .3, 1) infinite; }
+.d-ring {
+  position: absolute; left: 46px; top: 10px; width: 118px; height: 120px; border-radius: 16px;
+  border: 2px dashed var(--warn); animation: dRing 5.5s ease infinite;
+}
+.d-flag {
+  position: absolute; left: 150px; top: -2px; width: 30px; height: 30px; z-index: 2;
+  display: grid; place-items: center; border-radius: 50%; background: var(--warn);
+  box-shadow: 0 0 0 3px var(--stage);
+  animation: dFlag 5.5s cubic-bezier(.3, 1.5, .5, 1) infinite;
+}
+.d-flag svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.d-flag .d-cloth { fill: #fff; }
+
+@keyframes dLeft {
+  0%, 10% { transform: translateX(0) rotate(0); border-color: var(--line); }
+  40% { transform: translateX(37px) rotate(-5deg); border-color: var(--line); }
+  46%, 82% { transform: translateX(37px) rotate(-5deg); border-color: var(--warn); }
+  96%, 100% { transform: translateX(0) rotate(0); border-color: var(--line); }
+}
+@keyframes dRight {
+  0%, 10% { transform: translateX(0) rotate(0); border-color: var(--line); }
+  40% { transform: translateX(-37px) rotate(4deg); border-color: var(--line); }
+  46%, 82% { transform: translateX(-37px) rotate(4deg); border-color: var(--warn); }
+  96%, 100% { transform: translateX(0) rotate(0); border-color: var(--line); }
+}
+@keyframes dRing {
+  0%, 42% { opacity: 0; transform: scale(1.12); }
+  48%, 82% { opacity: 1; transform: scale(1); }
+  88%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes dFlag {
+  0%, 46% { opacity: 0; transform: scale(0) rotate(-30deg); }
+  52%, 82% { opacity: 1; transform: none; }
+  88%, 100% { opacity: 0; transform: scale(.6); }
+}
+
+/* =========================================================
+   6. Credit Risk Prediction: the original card-breaking animation, ported (layout tidied, no behaviour change).
+   ========================================================= */
+.a-credit { font: 16px/1.6 var(--font); }
+.a-credit p { margin: 0; }
+.a-credit .card-container { display: flex; align-items: center; scale: .54; position: relative; }
+.a-credit .flip-card_1, .a-credit .flip-card_2 { position: relative; display: inline-block; height: 154px; perspective: 1000px; color: #fff; }
+.a-credit .flip-card_1 {
+  width: 150px; margin-right: -12px; border-radius: 1rem 0 0 1rem;
+  animation: moveLeft 5s cubic-bezier(.25, .1, .25, 1) infinite;
+  --m: conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) right/100% 20px repeat-y;
+  -webkit-mask: var(--m); mask: var(--m);
+}
+.a-credit .flip-card_2 {
+  width: 130px; margin-left: -12px; border-radius: 0 1rem 1rem 0;
+  animation: moveRight 5s cubic-bezier(.25, .1, .25, 1) infinite;
+  --m: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) left/100% 20px repeat-y;
+  -webkit-mask: var(--m); mask: var(--m);
+  -webkit-mask-position: 0 -2px; mask-position: 0 -2px;
+}
+.a-credit .flip-card-front {
+  position: absolute; inset: 0; background: #171717; border-radius: 1rem;
+  box-shadow: 0 8px 14px 0 rgba(0, 0, 0, .2);
+}
+.a-credit .chip { position: absolute; top: 2.2em; left: 1.5em; }
+.a-credit .valid_thru { position: absolute; top: 12.5em; left: 1.7em; font-size: .5em; color: #ccc; }
+.a-credit .number { position: absolute; top: 8.5em; left: 1.5em; font-size: .6em; font-weight: 700; letter-spacing: .1em; }
+.a-credit .date_8264 { position: absolute; top: 17.2em; left: 3.5em; font-size: .4em; font-weight: 700; }
+.a-credit .name { position: absolute; top: 16em; left: 1.7em; font-size: .5em; font-weight: 700; }
+.a-credit .heading_8264 { position: absolute; top: 1.5em; right: 2em; font-size: .6em; letter-spacing: .2em; }
+.a-credit .logo { position: absolute; top: 7em; right: 1em; }
+.a-credit .contactless { position: absolute; top: 4.5em; right: 1.5em; }
+
+@keyframes moveLeft {
+  0%, 20%, 80%, 100% { margin-right: -12px; transform: translateX(0) rotate(0); }
+  50% { margin-right: 25px; transform: translateX(-25px) rotate(-3deg); }
+}
+@keyframes moveRight {
+  0%, 20%, 80%, 100% { margin-left: -12px; transform: translateX(0) rotate(0); }
+  50% { margin-left: 25px; transform: translateX(25px) rotate(3deg); }
+}
+
+/* =========================================================
+   7. ML Playground: the original pixel ghost (Uiverse.io, BlackisPlay), ported.
+      On the live site a second stylesheet overrode it into a broken shape; this is the intended version.
+   ========================================================= */
+.a-ghost { --ghost: #ef4444; --pupil: #1e3a8a; margin-top: -6px; }
+.ghost { position: relative; scale: .62; }
+.g-red {
+  position: relative; width: 140px; height: 140px;
+  display: grid; grid-template-columns: repeat(14, 1fr); grid-template-rows: repeat(14, 1fr);
+  grid-template-areas:
+    "a1 a2 a3 a4 a5 top0 top0 top0 top0 a10 a11 a12 a13 a14"
+    "b1 b2 b3 top1 top1 top1 top1 top1 top1 top1 top1 b12 b13 b14"
+    "c1 c2 top2 top2 top2 top2 top2 top2 top2 top2 top2 top2 c13 c14"
+    "d1 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 d14"
+    "e1 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 e14"
+    "f1 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 f14"
+    "top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4"
+    "top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4"
+    "top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4"
+    "top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4"
+    "top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4"
+    "top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4"
+    "st0 st0 an4 st1 an7 st2 an10 an10 st3 an13 st4 an16 st5 st5"
+    "an1 an2 an3 an5 an6 an8 an9 an9 an11 an12 an14 an15 an17 an18";
+  animation: upNDown .5s infinite;
+}
+.g { background: var(--ghost); }
+.top0 { grid-area: top0; } .top1 { grid-area: top1; } .top2 { grid-area: top2; } .top3 { grid-area: top3; } .top4 { grid-area: top4; }
+.st0 { grid-area: st0; } .st1 { grid-area: st1; } .st2 { grid-area: st2; } .st3 { grid-area: st3; } .st4 { grid-area: st4; } .st5 { grid-area: st5; }
+.an1 { grid-area: an1; } .an2 { grid-area: an2; } .an3 { grid-area: an3; } .an4 { grid-area: an4; } .an5 { grid-area: an5; } .an6 { grid-area: an6; }
+.an7 { grid-area: an7; } .an8 { grid-area: an8; } .an9 { grid-area: an9; } .an10 { grid-area: an10; } .an11 { grid-area: an11; } .an12 { grid-area: an12; }
+.an13 { grid-area: an13; } .an14 { grid-area: an14; } .an15 { grid-area: an15; } .an16 { grid-area: an16; } .an17 { grid-area: an17; } .an18 { grid-area: an18; }
+.f0 { background: var(--ghost); animation: flicker0 .5s infinite; }
+.f1 { animation: flicker1 .5s infinite; }
+.g-eye, .g-eye1 { position: absolute; top: 30px; width: 40px; height: 50px; }
+.g-eye { left: 10px; }
+.g-eye1 { right: 30px; }
+.g-eye::before, .g-eye1::before { content: ''; position: absolute; width: 20px; height: 50px; background: #fff; transform: translateX(10px); }
+.g-eye::after, .g-eye1::after { content: ''; position: absolute; width: 40px; height: 30px; background: #fff; transform: translateY(10px); }
+.g-pupil, .g-pupil1 { position: absolute; top: 50px; width: 20px; height: 20px; z-index: 1; background: var(--pupil); animation: eyesMovement 3s infinite; }
+.g-pupil { left: 10px; }
+.g-pupil1 { right: 50px; }
+.g-shadow {
+  position: absolute; top: 80%; width: 140px; height: 140px; border-radius: 50%;
+  background: #000; transform: rotateX(80deg); filter: blur(20px);
+  animation: shadowMovement .5s infinite;
+}
+@keyframes upNDown { 0%, 49% { transform: translateY(0); } 50%, 100% { transform: translateY(-10px); } }
+@keyframes flicker0 { 0%, 49% { background: var(--ghost); } 50%, 100% { background: transparent; } }
+@keyframes flicker1 { 0%, 49% { background: transparent; } 50%, 100% { background: var(--ghost); } }
+@keyframes eyesMovement { 0%, 49% { transform: translateX(0); } 50%, 99% { transform: translateX(10px); } 100% { transform: translateX(0); } }
+@keyframes shadowMovement { 0%, 49% { opacity: .5; } 50%, 100% { opacity: .2; } }
+[data-theme="dark"] .g-shadow { background: #000; opacity: .6; }
+
+/* =========================================================
+   8. BitBot: the original chatbot animation, ported (colours tied to the page accent).
+   ========================================================= */
+.a-bot { scale: 1.12; }
+.chatbot-animation { position: relative; width: 120px; height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.bot-head {
+  position: relative; z-index: 3; width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #000));
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--accent) 35%, transparent);
+  animation: botBounce 2s ease-in-out infinite;
+}
+.bot-eyes { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+.bot-eyes .eye { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: eyeBlink 3s ease-in-out infinite; }
+.bot-mouth {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  width: 12px; height: 6px; border: 2px solid #fff; border-top: none; border-radius: 0 0 12px 12px;
+  animation: mouthTalk 1.5s ease-in-out infinite;
+}
+.chat-bubbles { position: absolute; width: 140px; height: 120px; top: -10px; left: -10px; }
+.bubble {
+  position: absolute; z-index: 4; padding: 4px 8px; border-radius: 12px; white-space: nowrap;
+  background: var(--accent); color: #fff; font: 500 10px/1.3 var(--font);
+  opacity: 0; transform: scale(.8); animation: bubbleAppear 4s ease-in-out infinite;
+}
+.bubble::after { content: ''; position: absolute; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+.bubble-1 { top: 5px; left: 15px; }
+.bubble-1::after { bottom: -4px; left: 8px; border-top: 4px solid var(--accent); }
+.bubble-2 { top: 10px; right: 10px; animation-delay: 1.3s; }
+.bubble-2::after { bottom: -4px; right: 8px; border-top: 4px solid var(--accent); }
+.bubble-3 { bottom: 15px; left: 25px; animation-delay: 2.6s; }
+.bubble-3::after { top: -4px; left: 12px; border-bottom: 4px solid var(--accent); }
+.typing-indicator { position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); display: flex; gap: 3px; z-index: 2; }
+.typing-indicator .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); animation: typingDots 1.4s ease-in-out infinite; }
+.typing-indicator .dot:nth-child(2) { animation-delay: .2s; }
+.typing-indicator .dot:nth-child(3) { animation-delay: .4s; }
+@keyframes botBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.05); } }
+@keyframes eyeBlink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes mouthTalk { 0%, 100% { transform: translateX(-50%) scaleY(1); } 50% { transform: translateX(-50%) scaleY(.6); } }
+@keyframes bubbleAppear {
+  0%, 80%, 100% { opacity: 0; transform: scale(.8) translateY(5px); }
+  10%, 70% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes typingDots { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-5px); opacity: 1; } }
+
+/* =========================================================
+   Reduced motion: every stage holds its end state.
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .stage *, .stage *::before, .stage *::after { animation: none !important; transition: none !important; }
+  .l-beat { stroke-dasharray: none; }
+  .bubble-2 { opacity: 1; transform: none; }
+  .j-ring, .b-buzz { opacity: 0; }
+  .card, .btn, .menu-pop { transition: none; animation: none; }
+}
